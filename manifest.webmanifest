@@ -1,6 +1,9 @@
 {
-  "name": "Tasbeeh",
+  "id": "/riz-tasbeeh/",
+  "name": "Tasbeeh — Zikr Counter",
   "short_name": "Tasbeeh",
+  "description": "Zikr counter: Durood, Astaghfirullah aur Ya Wahhabu 1414 + dua.",
+  "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
