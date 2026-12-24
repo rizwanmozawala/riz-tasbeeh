@@ -1,4 +1,4 @@
-const CACHE = 'tasbeeh-v44';
+const CACHE = 'tasbeeh-v45';
 const ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
