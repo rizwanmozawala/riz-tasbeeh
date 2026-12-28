@@ -194,19 +194,109 @@
       .zoomer[hidden] {
         display: none;
       }
-      .zoomer-img {
-        display: block;
+      .zoomer-stage {
+        flex: none;
         transform-origin: 50% 50%;
         will-change: transform;
-        touch-action: none;
-        -webkit-user-drag: none;
-        user-select: none;
-        pointer-events: none;
         opacity: 0;
-        transition: opacity 220ms ease-out;
+        transition: opacity 200ms ease-out;
       }
-      .zoomer-img.is-ready {
+      .zoomer-stage.is-ready {
         opacity: 1;
+      }
+      .stage-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 14px;
+        -webkit-user-drag: none;
+        pointer-events: none;
+      }
+      .dua-card {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 20px 18px 18px;
+        border-radius: 16px;
+        border: 1px solid #d9bf90;
+        background: linear-gradient(180deg, #fdf8ee, #f8f0de 60%, #f4e9d2);
+        box-shadow: inset 0 0 0 6px #fdf8ee, inset 0 0 0 7px #e6d0a6;
+        text-align: center;
+        color: #58412b;
+        font-family: PoppinsCard, -apple-system, Helvetica, Arial, sans-serif;
+      }
+      .dua-card-title {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #986c23;
+        line-height: 1.5;
+      }
+      .dua-card-sub {
+        margin: 6px 0 0;
+        font-size: 10.5px;
+        font-weight: 600;
+        color: #8a755c;
+        line-height: 1.5;
+      }
+      .dua-card-rule {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 14px auto 0;
+        width: 78%;
+      }
+      .dua-card-rule::before,
+      .dua-card-rule::after {
+        content: "";
+        flex: 1 1 auto;
+        height: 1px;
+        background: #dcc59a;
+      }
+      .dua-card-rule span {
+        width: 6px;
+        height: 6px;
+        transform: rotate(45deg);
+        background: #d9bf90;
+        border: 1px solid #b98d3f;
+      }
+      .dua-card-arabic {
+        margin: 16px 0 0;
+        direction: rtl;
+      }
+      .dua-card-arabic p {
+        margin: 0 0 10px;
+        font-size: 25px;
+        line-height: 1.95;
+        font-weight: 500;
+        color: #3f2d1b;
+        font-family: "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Al Bayan", "Scheherazade New", serif;
+      }
+      .dua-card-arabic p:last-child {
+        margin-bottom: 0;
+      }
+      .dua-card-trans {
+        margin: 14px 0 0;
+      }
+      .dua-card-trans p {
+        margin: 0 0 6px;
+        font-size: 12px;
+        line-height: 1.55;
+        font-weight: 600;
+        color: #6b5642;
+      }
+      .dua-card-trans p:last-child {
+        margin-bottom: 0;
+      }
+      .dua-card-foot {
+        margin: 0;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #a08a70;
+        line-height: 1.5;
       }
       .zoomer-close {
         position: absolute;
@@ -318,7 +408,7 @@
       </div>
       <button class="zoomer-nav zoomer-prev" id="zoomer-prev" type="button" aria-label="Pichli dua" data-no-gesture>&lsaquo;</button>
       <button class="zoomer-nav zoomer-next" id="zoomer-next" type="button" aria-label="Agli dua" data-no-gesture>&rsaquo;</button>
-      <img class="zoomer-img" id="zoomer-img" alt="" decoding="async" />
+      <div class="zoomer-stage" id="zoomer-stage"></div>
       <p class="zoomer-hint" id="zoomer-hint">Pinch ya double tap se zoom &middot; swipe se agli dua</p>
     </div>
 
@@ -327,7 +417,7 @@
         var DUAS = [];
         var listEl = document.getElementById('dua-list');
         var zoomer = document.getElementById('zoomer');
-        var zoomImg = document.getElementById('zoomer-img');
+        var stage = document.getElementById('zoomer-stage');
         var zoomClose = document.getElementById('zoomer-close');
         var zoomHint = document.getElementById('zoomer-hint');
         var zoomTitle = document.getElementById('zoomer-title');
@@ -338,8 +428,10 @@
         var zScale = 1;
         var zX = 0;
         var zY = 0;
-        var fitW = 0;
-        var fitH = 0;
+        var contentW = 1;
+        var contentH = 1;
+        var baseScale = 1;
+        var isTextCard = false;
         var isOpen = false;
         var historyPushed = false;
         var pointers = {};
@@ -391,10 +483,70 @@
           });
         }
 
+        // ---- Card rendering ---------------------------------------------
+        // Two kinds of entry: a card image (img) or text card (arabic +
+        // translation + footer). Both render inside the same viewer.
+        function textCard(d) {
+          var card = document.createElement('article');
+          card.className = 'dua-card';
+
+          var title = document.createElement('h2');
+          title.className = 'dua-card-title';
+          title.textContent = d.title || d.name || '';
+          card.appendChild(title);
+
+          if (d.sub) {
+            var sub = document.createElement('p');
+            sub.className = 'dua-card-sub';
+            sub.textContent = d.sub;
+            card.appendChild(sub);
+          }
+
+          card.appendChild(rule());
+
+          var arabic = document.createElement('div');
+          arabic.className = 'dua-card-arabic';
+          (d.arabic || []).forEach(function (line) {
+            var p = document.createElement('p');
+            p.textContent = line;
+            arabic.appendChild(p);
+          });
+          card.appendChild(arabic);
+
+          if (d.translation && d.translation.length) {
+            var trans = document.createElement('div');
+            trans.className = 'dua-card-trans';
+            d.translation.forEach(function (line) {
+              var p = document.createElement('p');
+              p.textContent = line;
+              trans.appendChild(p);
+            });
+            card.appendChild(trans);
+          }
+
+          if (d.footer) {
+            card.appendChild(rule());
+            var foot = document.createElement('p');
+            foot.className = 'dua-card-foot';
+            foot.textContent = d.footer;
+            card.appendChild(foot);
+          }
+
+          return card;
+        }
+
+        function rule() {
+          var r = document.createElement('div');
+          r.className = 'dua-card-rule';
+          var dot = document.createElement('span');
+          r.appendChild(dot);
+          return r;
+        }
+
         // ---- Zoom viewer -------------------------------------------------
-        // A tap on a list row opens the card fullscreen here. The viewer owns
-        // its own gestures (touch-action: none on the overlay) so the page
-        // keeps scrolling normally and the app never pinch-zooms.
+        // The viewer owns its own gestures (touch-action: none on the
+        // overlay) so the page keeps scrolling normally and the app never
+        // pinch-zooms.
         function viewSize() {
           return {
             w: zoomer.clientWidth || window.innerWidth,
@@ -403,10 +555,11 @@
         }
 
         function applyTransform() {
-          zoomImg.style.transform =
-            'translate3d(' + zX + 'px,' + zY + 'px,0) scale(' + zScale + ')';
+          var s = baseScale * zScale;
+          stage.style.transform =
+            'translate3d(' + zX + 'px,' + zY + 'px,0) scale(' + s + ')';
           // Chevrons and swipes are for the 1x view only: zoomed in they would
-          // sit on the Arabic and fight the pan.
+          // sit on the dua and fight the pan.
           if (zScale > 1.001) zoomer.classList.add('is-zoomed');
           else zoomer.classList.remove('is-zoomed');
         }
@@ -418,26 +571,25 @@
             zY = 0;
             return;
           }
-          var maxX = Math.max(0, (fitW * zScale - v.w) / 2);
-          var maxY = Math.max(0, (fitH * zScale - v.h) / 2);
+          var w = contentW * baseScale * zScale;
+          var h = contentH * baseScale * zScale;
+          var maxX = Math.max(0, (w - v.w) / 2);
+          var maxY = Math.max(0, (h - v.h) / 2);
           zX = Math.min(maxX, Math.max(-maxX, zX));
           zY = Math.min(maxY, Math.max(-maxY, zY));
         }
 
         function layoutFit() {
           var v = viewSize();
-          var nw = zoomImg.naturalWidth || 0;
-          var nh = zoomImg.naturalHeight || 0;
-          if (nw && nh) {
-            var r = Math.min(v.w / nw, v.h / nh);
-            fitW = Math.max(1, Math.round(nw * r));
-            fitH = Math.max(1, Math.round(nh * r));
+          contentW = stage.offsetWidth || 1;
+          contentH = stage.offsetHeight || 1;
+          if (isTextCard) {
+            // Text never gets blown up past its laid-out size; it is only
+            // pulled down to fit the screen height.
+            baseScale = Math.min(1, v.h / contentH);
           } else {
-            fitW = v.w;
-            fitH = v.h;
+            baseScale = Math.min(v.w / contentW, v.h / contentH);
           }
-          zoomImg.style.width = fitW + 'px';
-          zoomImg.style.height = fitH + 'px';
           clampOffsets();
           applyTransform();
         }
@@ -548,8 +700,8 @@
 
         if (window.PointerEvent) {
           zoomer.addEventListener('pointerdown', function (e) {
-            // Let the close button take its own tap: capturing the pointer on
-            // the overlay would retarget the click.
+            // Let the close button and the chevrons take their own taps:
+            // capturing the pointer on the overlay would retarget the click.
             if (e.target && e.target.closest && e.target.closest('[data-no-gesture]')) return;
             try { zoomer.setPointerCapture(e.pointerId); } catch (err) {}
             onDown(e.pointerId, e.clientX, e.clientY);
@@ -616,32 +768,57 @@
           }, 2600);
         }
 
-        function showCurrent() {
-          var d = DUAS[currentIndex];
-          if (!d) return;
+        function buildStage(d) {
+          stage.innerHTML = '';
+          stage.classList.remove('is-ready');
+          stage.style.width = '';
+          stage.style.height = '';
           zScale = 1;
           zX = 0;
           zY = 0;
+
+          if (d.img) {
+            isTextCard = false;
+            var im = document.createElement('img');
+            im.className = 'stage-img';
+            im.alt = d.name || '';
+            im.decoding = 'async';
+            im.onload = function () {
+              stage.style.width = im.naturalWidth + 'px';
+              stage.style.height = im.naturalHeight + 'px';
+              stage.classList.add('is-ready');
+              layoutFit();
+            };
+            im.src = d.img;
+            stage.appendChild(im);
+            if (im.complete && im.naturalWidth) {
+              stage.style.width = im.naturalWidth + 'px';
+              stage.style.height = im.naturalHeight + 'px';
+              stage.classList.add('is-ready');
+            }
+            layoutFit();
+          } else {
+            isTextCard = true;
+            stage.style.width = Math.min(window.innerWidth - 24, 420) + 'px';
+            stage.appendChild(textCard(d));
+            stage.classList.add('is-ready');
+            layoutFit();
+            window.requestAnimationFrame(layoutFit);
+          }
+        }
+
+        function showCurrent() {
+          var d = DUAS[currentIndex];
+          if (!d) return;
           pointers = {};
           pinchStart = null;
           swipeStart = null;
           lastTap = { t: 0, x: 0, y: 0 };
-          applyTransform();
-          zoomImg.classList.remove('is-ready');
-          zoomImg.alt = d.name || '';
-          zoomImg.src = d.img;
           zoomTitle.textContent = d.name || '';
           document.title = (d.name || 'Dua') + ' · Duas';
-          var ready = function () {
-            zoomImg.classList.add('is-ready');
-            layoutFit();
-          };
-          zoomImg.onload = ready;
-          if (zoomImg.complete && zoomImg.naturalWidth) ready();
-          layoutFit();
-          window.requestAnimationFrame(layoutFit);
+          buildStage(d);
           showHint();
-          // Warm the neighbours so a swipe lands on a loaded card.
+          // Warm the image neighbours so a swipe lands on a loaded card.
           [1, -1].forEach(function (stepDir) {
             var n = DUAS[(currentIndex + stepDir + DUAS.length) % DUAS.length];
             if (n && n.img) {
