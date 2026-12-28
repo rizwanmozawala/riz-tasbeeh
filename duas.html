@@ -99,9 +99,30 @@
         padding: 0 44px;
         line-height: 1.5;
       }
-      .dua-title--small {
-        font-size: 15px;
-        letter-spacing: 0.1em;
+      .dua-bar {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0;
+      }
+      .dua-bar-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        margin: 0;
+        text-align: left;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: #986c23;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .dua-bar .dua-back {
+        position: static;
+        flex: 0 0 38px;
       }
       .dua-sub {
         margin: 0;
@@ -188,8 +209,7 @@
       .dua-img {
         display: block;
         max-width: 100%;
-        max-height: 76vh;
-        width: auto;
+        width: 100%;
         height: auto;
         border-radius: 14px;
         box-shadow: 0 6px 18px rgba(88, 65, 43, 0.12);
@@ -217,11 +237,10 @@
       </section>
 
       <section class="view" id="view-dua" hidden>
-        <header class="dua-head">
+        <div class="dua-bar">
           <button class="dua-back" id="dua-back" type="button" aria-label="Wapas">‹</button>
-          <h1 class="dua-title dua-title--small" id="dua-title"></h1>
-          <p class="dua-sub" id="dua-sub"></p>
-        </header>
+          <h1 class="dua-bar-title" id="dua-title"></h1>
+        </div>
         <div class="dua-img-wrap">
           <img class="dua-img" id="dua-img" alt="" />
         </div>
@@ -236,7 +255,6 @@
         var viewList = document.getElementById('view-list');
         var viewDua = document.getElementById('view-dua');
         var titleEl = document.getElementById('dua-title');
-        var subEl = document.getElementById('dua-sub');
         var imgEl = document.getElementById('dua-img');
         var backEl = document.getElementById('dua-back');
 
@@ -294,8 +312,7 @@
 
         function showDua(d) {
           titleEl.textContent = d.name;
-          subEl.textContent = d.sub || '';
-          subEl.hidden = !d.sub;
+          titleEl.title = d.name;
           imgEl.src = d.img;
           imgEl.alt = d.name;
           viewList.hidden = true;
