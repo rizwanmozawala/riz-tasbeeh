@@ -595,6 +595,14 @@
           } else {
             baseScale = Math.min(v.w / contentW, v.h / contentH);
           }
+          if (zScale <= 1.001 && contentH * baseScale > v.h) {
+            // A long card starts at its first line, not cut off at the top.
+            zY = (contentH * baseScale - v.h) / 2;
+            zX = 0;
+          } else if (zScale <= 1.001) {
+            zY = 0;
+            zX = 0;
+          }
           clampOffsets();
           applyTransform();
         }
