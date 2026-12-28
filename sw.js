@@ -1,5 +1,5 @@
-const CACHE = 'tasbeeh-v47';
-const ASSETS = ['./', './index.html', './duas.html', './duas.js', './manifest.webmanifest'];
+const CACHE = 'tasbeeh-v48';
+const ASSETS = ['./', './index.html', './duas.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
