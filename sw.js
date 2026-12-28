@@ -1,5 +1,5 @@
-const CACHE = 'tasbeeh-v45';
-const ASSETS = ['./', './index.html', './manifest.webmanifest'];
+const CACHE = 'tasbeeh-v46';
+const ASSETS = ['./', './index.html', './duas.html', './duas.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -19,14 +19,20 @@ self.addEventListener('fetch', (event) => {
 
     // Pages: always try the network first so updates show up; fall back to the cached shell offline.
     if (request.mode === 'navigate') {
+        const isAppShell = !/duas\.html$/.test(new URL(request.url).pathname);
         event.respondWith(
             fetch(request)
                 .then((response) => {
-                    const copy = response.clone();
-                    caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+                    if (isAppShell) {
+                        const copy = response.clone();
+                        caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
+                    }
                     return response;
                 })
-                .catch(() => caches.match('./index.html').then((hit) => hit || caches.match('./')))
+                .catch(() => {
+                    if (!isAppShell) return caches.match('./duas.html').then((hit) => hit || fetch(request));
+                    return caches.match('./index.html').then((hit) => hit || caches.match('./'));
+                })
         );
         return;
     }

@@ -10,10 +10,29 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <style>html,body,#root{margin:0;min-height:100%;background:#f8f0de;}</style>
+    <style>
+      #duas-entry{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(152,108,35,.32);background:#fbf4e6;color:#986c23;font-family:PoppinsCard,-apple-system,Helvetica,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;box-shadow:0 4px 14px rgba(88,65,43,.12);-webkit-tap-highlight-color:transparent;}
+      #duas-entry:active{background:#f6ebd6;}
+    </style>
     <script type="module" crossorigin src="./assets/index-4b02ae00.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-B9BXe3NV.css">
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      (function () {
+        function addDuasEntry() {
+          if (document.getElementById('duas-entry')) return;
+          var a = document.createElement('a');
+          a.id = 'duas-entry';
+          a.href = './duas.html';
+          a.textContent = 'Duas';
+          a.setAttribute('aria-label', 'Duas - dua cards');
+          document.body.appendChild(a);
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addDuasEntry);
+        else addDuasEntry();
+      })();
+    </script>
   </body>
 </html>
