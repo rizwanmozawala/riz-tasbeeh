@@ -1,0 +1,26 @@
+[
+  {
+    "id": "chaaron-naam",
+    "name": "Chaaron Naamon ki Dua",
+    "sub": "Sone se pehle · Sahih Muslim 2713",
+    "img": "./dua-four-names-sahih-muslim-2713-d1a500bd.png"
+  },
+  {
+    "id": "rehmat-kushayish",
+    "name": "Rehmat aur Kushayish ki Dua",
+    "sub": "Rehmat, ummeed aur kushayish ke liye",
+    "img": "./rehmat-aur-kushayish-ki-dua.jpg"
+  },
+  {
+    "id": "hifazat",
+    "name": "Hifazat ki Dua",
+    "sub": "Aage, peeche, daayein, baayein aur upar se hifazat",
+    "img": "./hifazat-ki-dua.jpg"
+  },
+  {
+    "id": "kamzori-taqat",
+    "name": "Kamzori aur Taqat ki Dua",
+    "sub": "",
+    "img": "./kamzori-aur-taqat-ki-dua.jpg"
+  }
+]
