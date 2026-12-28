@@ -54,163 +54,83 @@
     "img": "./card-muaz-ibne-jabal-ki-dua.png"
   },
   {
-    "id": "text-aasani",
+    "id": "aasani",
     "name": "Aasani ki Dua",
     "sub": "Har maamle mein aasani aur kamiyabi ke liye",
-    "title": "AASANI KI DUA",
-    "arabic": [
-      "اللَّهُمَّ سَهِّلْ أُمُورَنَا",
-      "وَحَصِّلْ مُرَادَنَا",
-      "وَتَمِّمْ تَقْصِيرَنَا",
-      "وَنَجِّنَا مِمَّا نَخَافُ",
-      "يَا خَفِيَّ الْأَلْطَافِ"
-    ],
-    "translation": [
-      "Aye Allah! Hamare saare maamle aasaan farma",
-      "Aur hamare har maqsad ko poora farma",
-      "Aur hamari kotahi ko apne fazl se poora farma",
-      "Aur jis baat se hum darte hain, us se nijaat ata farma",
-      "Aye posheeda lutfo-karam farmane wale!"
-    ],
-    "footer": "Mashhoor dua · koi saabit riwayat nahi mili"
+    "imgs": [
+      "./aasani.png"
+    ]
   },
   {
-    "id": "text-sayyidul-istighfar",
+    "id": "sayyidul-istighfar",
     "name": "Sayyidul Istighfar",
     "sub": "Maafi maangne ki sab se behtareen dua",
-    "title": "SAYYIDUL ISTIGHFAR",
-    "arabic": [
-      "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ",
-      "وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ",
-      "أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي",
-      "فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ"
-    ],
-    "translation": [
-      "Aye Allah! Tu mera Rab hai, Tere siwa koi maabood nahi. Tu ne mujhe paida farmaya aur main Tera banda hoon",
-      "Main apne ahd-o-waade par qaayam hoon jitni taqat hai. Main Teri panaah maangta hoon apne kiye hue buray amaal ke shar se",
-      "Main Tere saamne Teri ne'mat ka iqraar karta hoon, aur apne gunah ka bhi iqraar karta hoon",
-      "Pas mujhe maaf farma de, kyunki Tere siwa koi gunah maaf nahi farmata"
-    ],
-    "footer": "Sahih Bukhari 6306 · Sahih Muslim 2719"
+    "imgs": [
+      "./sayyidul-istighfar-1.png",
+      "./sayyidul-istighfar-2.png",
+      "./sayyidul-istighfar-3.png"
+    ]
   },
   {
-    "id": "text-hifazat",
+    "id": "hifazat-bala",
     "name": "Hifazat ki Dua (bala se)",
     "sub": "Duniya ki har bala aur aakhirat ke azab se",
-    "title": "HIFAZAT KI DUA",
-    "arabic": [
-      "اللَّهُمَّ احْفَظْنَا مِنْ كُلِّ بَلَاءِ الدُّنْيَا وَعَذَابِ الْآخِرَةِ"
-    ],
-    "translation": [
-      "Aye Allah! Duniya ki har bala aur aakhirat ke azab se hamari hifazat farma"
-    ],
-    "footer": "Alfaz mashhoor hain · koi saabit riwayat nahi mili"
+    "imgs": [
+      "./hifazat-bala.png"
+    ]
   },
   {
-    "id": "text-namaz-ke-baad",
+    "id": "namaz-ke-baad",
     "name": "Namaz ke Baad ki Dua",
     "sub": "Har farz namaz ke baad padhein",
-    "title": "NAMAZ KE BAAD KI DUA",
-    "arabic": [
-      "لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",
-      "لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",
-      "اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ",
-      "وَلَا مُعْطِيَ لِمَا مَنَعْتَ",
-      "وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ"
-    ],
-    "translation": [
-      "Allah ke siwa koi maabood nahi, wo akela hai, uska koi shareek nahi",
-      "Saari badshahi usi ki, saari tareef usi ke liye, aur wo har cheez par qaadir hai",
-      "Aye Allah! Jo Tu ata farma de, use koi rokne wala nahi",
-      "Aur jo Tu rok le, use koi dene wala nahi",
-      "Aur kisi ki daulat aur taqat Tere saamne kuch kaam nahi aati"
-    ],
-    "footer": "Sahih Muslim 593 · Sahih Bukhari 844"
+    "imgs": [
+      "./namaz-ke-baad-1.png",
+      "./namaz-ke-baad-2.png"
+    ]
   },
   {
-    "id": "text-isme-azam-khaas",
+    "id": "isme-azam-khaas",
     "name": "Isme Azam ki Khaas Dua",
     "sub": "Jis naam se dua ki jaye to qubool hoti hai",
-    "title": "ISME AZAM KI KHAAS DUA",
-    "arabic": [
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ بِأَنِّي أَشْهَدُ أَنَّكَ أَنْتَ اللَّهُ",
-      "لَا إِلَهَ إِلَّا أَنْتَ، الْأَحَدُ الصَّمَدُ",
-      "الَّذِي لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"
-    ],
-    "translation": [
-      "Aye Allah! Main Tujh se maangta hoon is gawaahi ke saath ke Tu hi Allah hai",
-      "Tere siwa koi maabood nahi, Tu akela hai, Tu be-niyaz hai",
-      "Jisne na kisi ko janam diya aur na wo kisi se paida hua, aur uska koi humsar nahi"
-    ],
-    "footer": "Sunan Abu Dawud 1493 · Tirmidhi 3475"
+    "imgs": [
+      "./isme-azam-khaas-1.png",
+      "./isme-azam-khaas-2.png"
+    ]
   },
   {
-    "id": "text-khair-aur-jannat",
+    "id": "khair-aur-jannat",
     "name": "Khair aur Jannat ki Dua",
     "sub": "Har bhalaai ka sawaal, har buraai se panah",
-    "title": "KHAIR AUR JANNAT KI DUA",
-    "arabic": [
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ",
-      "وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ، مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ",
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ خَيْرِ مَا سَأَلَكَ عَبْدُكَ وَنَبِيُّكَ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا عَاذَ بِهِ عَبْدُكَ وَنَبِيُّكَ",
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ، وَأَعُوذُ بِكَ مِنَ النَّارِ وَمَا قَرَّبَ إِلَيْهَا مِنْ قَوْلٍ أَوْ عَمَلٍ",
-      "وَأَسْأَلُكَ أَنْ تَجْعَلَ كُلَّ قَضَاءٍ قَضَيْتَهُ لِي خَيْرًا"
-    ],
-    "translation": [
-      "Aye Allah! Main Tujh se har bhalaai maangta hoon, jaldi milne wali aur baad mein aane wali, jo main jaanta hoon aur jo nahi jaanta",
-      "Aur Teri panaah maangta hoon har buraai se, jaldi aane wali aur baad mein aane wali, jo main jaanta hoon aur jo nahi jaanta",
-      "Aye Allah! Main Tujh se woh bhalaai maangta hoon jo Tere bande aur Tere Nabi ne maangi, aur Teri panaah maangta hoon us buraai se jis se Tere bande aur Tere Nabi ne panaah maangi",
-      "Aye Allah! Main Tujh se jannat maangta hoon aur har us qaul-o-amal ko jo jannat ke qareeb kare, aur Teri panaah maangta hoon dozakh se aur us qaul-o-amal se jo dozakh ke qareeb kare",
-      "Aur Tujh se maangta hoon ke mere haq mein jo bhi faisla farma de, use mere liye behtar bana de"
-    ],
-    "footer": "Sunan Ibn Majah 3846 · Sahih (Albani)"
+    "imgs": [
+      "./khair-aur-jannat-1.png",
+      "./khair-aur-jannat-2.png",
+      "./khair-aur-jannat-3.png",
+      "./khair-aur-jannat-4.png",
+      "./khair-aur-jannat-5.png"
+    ]
   },
   {
-    "id": "text-aafiyat",
+    "id": "aafiyat",
     "name": "Aafiyat ki Dua",
     "sub": "Deen, duniya, ghar aur maal ki hifazat",
-    "title": "AAFIYAT KI DUA",
-    "arabic": [
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ",
-      "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي",
-      "اللَّهُمَّ اسْتُرْ عَوْرَاتِي وَآمِنْ رَوْعَاتِي",
-      "اللَّهُمَّ احْفَظْنِي مِنْ بَيْنِ يَدَيَّ وَمِنْ خَلْفِي، وَعَنْ يَمِينِي وَعَنْ شِمَالِي، وَمِنْ فَوْقِي",
-      "وَأَعُوذُ بِكَ أَنْ أُغْتَالَ مِنْ تَحْتِي"
-    ],
-    "translation": [
-      "Aye Allah! Main Tujh se duniya aur aakhirat mein maafi aur aafiyat maangta hoon",
-      "Aye Allah! Main Tujh se apne deen, apni duniya, apne ghar walon aur apne maal mein maafi aur aafiyat maangta hoon",
-      "Aye Allah! Meri kamzoriyan chhupa de aur mere dil ka dar amaan mein badal de",
-      "Aye Allah! Meri hifazat farma mere aage se, mere peeche se, mere daayein se, mere baayein se, aur mere upar se",
-      "Aur main Teri panaah maangta hoon is se ke main neeche se dhans jaun"
-    ],
-    "footer": "Sunan Abu Dawud 5074 · Sunan Ibn Majah 3871"
+    "imgs": [
+      "./aafiyat-1.png",
+      "./aafiyat-2.png",
+      "./aafiyat-3.png"
+    ]
   },
   {
-    "id": "text-subah-shaam",
+    "id": "subah-shaam",
     "name": "Subah-Shaam ki Hifazat",
     "sub": "Fajr aur Maghrib ke baad padhne ka amal",
-    "title": "SUBAH-SHAAM KI HIFAZAT",
-    "arabic": [
-      "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ",
-      "بِسْمِ اللَّهِ عَلَى نَفْسِي وَدِينِي، بِسْمِ اللَّهِ عَلَى أَهْلِي وَمَالِي",
-      "بِسْمِ اللَّهِ عَلَى كُلِّ شَيْءٍ أَعْطَانِي رَبِّي، بِسْمِ اللَّهِ خَيْرِ الْأَسْمَاءِ، بِسْمِ اللَّهِ رَبِّ الْأَرْضِ وَالسَّمَاءِ",
-      "بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ دَاءٌ، بِسْمِ اللَّهِ افْتَتَحْتُ وَعَلَى اللَّهِ تَوَكَّلْتُ، اللَّهُ رَبِّي لَا أُشْرِكُ بِهِ أَحَدًا",
-      "أَسْأَلُكَ اللَّهُمَّ بِخَيْرِكَ مِنْ خَيْرِكَ الَّذِي لَا يُعْطِيهِ غَيْرُكَ، عَزَّ جَارُكَ وَجَلَّ ثَنَاؤُكَ وَلَا إِلَهَ إِلَّا أَنْتَ",
-      "اجْعَلْنِي فِي عِيَاذِكَ وَجِوَارِكَ مِنْ كُلِّ سُوءٍ، وَمِنَ الشَّيْطَانِ الرَّجِيمِ",
-      "اللَّهُمَّ إِنِّي أَسْتَجِيرُكَ مِنْ جَمِيعِ مَا خَلَقْتَ، وَأَحْتَرِسُ بِكَ مِنْهَا",
-      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ · قُلْ هُوَ اللَّهُ أَحَدٌ · اللَّهُ الصَّمَدُ · لَمْ يَلِدْ وَلَمْ يُولَدْ · وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ"
-    ],
-    "translation": [
-      "Allah sab se bada hai, Allah sab se bada hai, Allah sab se bada hai",
-      "Allah ke naam se, apni jaan aur apne deen par; Allah ke naam se, apne ghar walon aur apne maal par",
-      "Allah ke naam se, har us cheez par jo mere Rab ne mujhe di; Allah ke naam se jo behtareen naam hai; Allah ke naam se jo zameen aur aasman ka Rab hai",
-      "Us Allah ke naam se jiske naam ke saath koi dard nuqsan nahi deta; Allah ke naam se main ne shuru kiya aur Allah par bharosa kiya; Allah mera Rab hai, main uske saath kisi ko shareek nahi karta",
-      "Aye Allah! Main Tujh se Tere us bhale ka sawaal karta hoon jo Tere siwa koi nahi deta. Teri panah paane wala aziiz hai, Tera shaan buland hai, aur Tere siwa koi maabood nahi",
-      "Mujhe har buraai se, aur shaitan mardood se, apni panah aur apni amaan mein rakh",
-      "Aye Allah! Main har us cheez se Tera sahara maangta hoon jo Tu ne paida ki, aur unse Teri hifazat mein rehta hoon",
-      "Surah Ikhlas: Aye Allah! Tu akela aur be-niyaz hai, na kisi ko janam diya, na kisi se paida hua, aur uska koi humsar nahi"
-    ],
-    "footer": "Ibn as-Sunni, 'Amal al-Yawm wal-Laylah · sanad za'eef"
+    "imgs": [
+      "./subah-shaam-1.png",
+      "./subah-shaam-2.png",
+      "./subah-shaam-3.png",
+      "./subah-shaam-4.png",
+      "./subah-shaam-5.png",
+      "./subah-shaam-6.png",
+      "./subah-shaam-7.png"
+    ]
   }
 ]
