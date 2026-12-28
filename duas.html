@@ -247,10 +247,9 @@
       </section>
     </div>
 
-    <script src="./duas.js"></script>
     <script>
       (function () {
-        var DUAS = window.DUAS || [];
+        var DUAS = [];
         var listEl = document.getElementById('dua-list');
         var viewList = document.getElementById('view-list');
         var viewDua = document.getElementById('view-dua');
@@ -262,6 +261,8 @@
           for (var i = 0; i < DUAS.length; i++) if (DUAS[i].id === id) return DUAS[i];
           return null;
         }
+
+        // Note: DUAS is filled by the fetch at the bottom of this script.
 
         function buildList() {
           listEl.innerHTML = '';
@@ -335,9 +336,21 @@
           else location.href = './';
         });
 
-        buildList();
-        route();
         window.addEventListener('hashchange', route);
+
+        // Data is fetched with no-store so a new dua shows up on the next open,
+        // never a stale copy from the browser or the service worker cache.
+        fetch('./duas.json', { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : []; })
+          .then(function (list) {
+            DUAS = Array.isArray(list) ? list : [];
+            buildList();
+            route();
+          })
+          .catch(function () {
+            buildList();
+            showList();
+          });
       })();
     </script>
   </body>
