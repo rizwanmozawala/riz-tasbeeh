@@ -22,5 +22,35 @@
     "name": "Kamzori aur Taqat ki Dua",
     "sub": "",
     "img": "./kamzori-aur-taqat-ki-dua.jpg"
+  },
+  {
+    "id": "dua-of-treasure",
+    "name": "Dua of Treasure",
+    "sub": "Shaddad bin Aws · Ahmad, Tirmidhi, Nasa'i",
+    "img": "./card-treasure.png"
+  },
+  {
+    "id": "badwi-ki-dua",
+    "name": "Badwi ki Dua",
+    "sub": "Imam Awza'i ka athar · hadith nahi",
+    "img": "./card-badwi-ki-dua.png"
+  },
+  {
+    "id": "ya-rabbi-lakal-hamd",
+    "name": "Ya Rabbi Lakal Hamd",
+    "sub": "Ibn Majah 3801 · sanad par ikhtilaf",
+    "img": "./card-ya-rabbi-lakal-hamd.png"
+  },
+  {
+    "id": "isme-azam",
+    "name": "Isme Azam ki Dua",
+    "sub": "Sunan Abu Dawud 1495",
+    "img": "./card-isme-azam-ki-dua.png"
+  },
+  {
+    "id": "muaz-ibne-jabal",
+    "name": "Muaz Ibne Jabal ki Dua",
+    "sub": "Qarz aur pareshani ke liye · Muaz ibne Jabal",
+    "img": "./card-muaz-ibne-jabal-ki-dua.png"
   }
 ]
