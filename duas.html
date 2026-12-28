@@ -246,6 +246,56 @@
       .zoomer-hint.is-on {
         opacity: 1;
       }
+      .zoomer-top {
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 20px);
+        left: 0;
+        right: 0;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .zoomer-title {
+        margin: 0;
+        padding: 0 58px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.45;
+        color: rgba(243, 227, 194, 0.82);
+      }
+      .zoomer-nav {
+        position: absolute;
+        top: 50%;
+        margin-top: -22px;
+        z-index: 2;
+        width: 44px;
+        height: 44px;
+        padding: 0 0 3px;
+        border-radius: 50%;
+        border: 1px solid rgba(217, 191, 144, 0.45);
+        background: rgba(29, 20, 8, 0.62);
+        color: #f3e3c2;
+        font-family: inherit;
+        font-size: 24px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: opacity 180ms ease-out;
+      }
+      .zoomer-prev {
+        left: 8px;
+      }
+      .zoomer-next {
+        right: 8px;
+      }
+      .zoomer.is-zoomed .zoomer-nav {
+        opacity: 0;
+        pointer-events: none;
+      }
     </style>
   </head>
   <body>
@@ -263,8 +313,13 @@
 
     <div class="zoomer" id="zoomer" hidden aria-hidden="true">
       <button class="zoomer-close" id="zoomer-close" type="button" aria-label="Band karein" data-no-gesture>&times;</button>
+      <div class="zoomer-top">
+        <p class="zoomer-title" id="zoomer-title"></p>
+      </div>
+      <button class="zoomer-nav zoomer-prev" id="zoomer-prev" type="button" aria-label="Pichli dua" data-no-gesture>&lsaquo;</button>
+      <button class="zoomer-nav zoomer-next" id="zoomer-next" type="button" aria-label="Agli dua" data-no-gesture>&rsaquo;</button>
       <img class="zoomer-img" id="zoomer-img" alt="" decoding="async" />
-      <p class="zoomer-hint" id="zoomer-hint">Pinch ya double tap se zoom</p>
+      <p class="zoomer-hint" id="zoomer-hint">Pinch ya double tap se zoom &middot; swipe se agli dua</p>
     </div>
 
     <script>
@@ -275,6 +330,9 @@
         var zoomImg = document.getElementById('zoomer-img');
         var zoomClose = document.getElementById('zoomer-close');
         var zoomHint = document.getElementById('zoomer-hint');
+        var zoomTitle = document.getElementById('zoomer-title');
+        var zoomPrev = document.getElementById('zoomer-prev');
+        var zoomNext = document.getElementById('zoomer-next');
 
         var MAX_SCALE = 6;
         var zScale = 1;
@@ -288,6 +346,8 @@
         var pinchStart = null;
         var lastTap = { t: 0, x: 0, y: 0 };
         var hintTimer = 0;
+        var currentIndex = 0;
+        var swipeStart = null;
 
         // ---- List --------------------------------------------------------
         function buildList() {
@@ -345,6 +405,10 @@
         function applyTransform() {
           zoomImg.style.transform =
             'translate3d(' + zX + 'px,' + zY + 'px,0) scale(' + zScale + ')';
+          // Chevrons and swipes are for the 1x view only: zoomed in they would
+          // sit on the Arabic and fight the pan.
+          if (zScale > 1.001) zoomer.classList.add('is-zoomed');
+          else zoomer.classList.remove('is-zoomed');
         }
 
         function clampOffsets() {
@@ -420,6 +484,7 @@
           pointers[id] = { x: x, y: y };
           var pts = pointerList();
           if (pts.length === 1) {
+            swipeStart = { id: id, x: x, y: y, t: Date.now() };
             var now = Date.now();
             if (
               now - lastTap.t < 320 &&
@@ -434,6 +499,7 @@
             lastTap = { t: now, x: x, y: y };
           }
           if (pts.length === 2) {
+            swipeStart = null;
             pinchStart = { d: dist(pts[0], pts[1]), s: zScale, m: midPoint(pts[0], pts[1]) };
           }
         }
@@ -466,8 +532,18 @@
         }
 
         function onUp(id) {
+          var p = pointers[id];
           delete pointers[id];
           if (pointerList().length < 2) pinchStart = null;
+          if (swipeStart && swipeStart.id === id && p) {
+            var dx = p.x - swipeStart.x;
+            var dy = p.y - swipeStart.y;
+            var dt = Date.now() - swipeStart.t;
+            if (zScale <= 1.001 && dt < 800 && Math.abs(dx) > 50 && Math.abs(dy) < 55) {
+              step(dx < 0 ? 1 : -1);
+            }
+          }
+          swipeStart = null;
         }
 
         if (window.PointerEvent) {
@@ -540,24 +616,22 @@
           }, 2600);
         }
 
-        function openZoom(d) {
-          if (isOpen || !d) return;
-          isOpen = true;
-          zoomImg.classList.remove('is-ready');
-          zoomImg.alt = d.name || '';
-          zoomImg.src = d.img;
+        function showCurrent() {
+          var d = DUAS[currentIndex];
+          if (!d) return;
           zScale = 1;
           zX = 0;
           zY = 0;
           pointers = {};
           pinchStart = null;
+          swipeStart = null;
           lastTap = { t: 0, x: 0, y: 0 };
-          zoomer.hidden = false;
-          zoomer.setAttribute('aria-hidden', 'false');
-          document.body.classList.add('zooming');
+          applyTransform();
+          zoomImg.classList.remove('is-ready');
+          zoomImg.alt = d.name || '';
+          zoomImg.src = d.img;
+          zoomTitle.textContent = d.name || '';
           document.title = (d.name || 'Dua') + ' · Duas';
-          showHint();
-
           var ready = function () {
             zoomImg.classList.add('is-ready');
             layoutFit();
@@ -566,7 +640,36 @@
           if (zoomImg.complete && zoomImg.naturalWidth) ready();
           layoutFit();
           window.requestAnimationFrame(layoutFit);
+          showHint();
+          // Warm the neighbours so a swipe lands on a loaded card.
+          [1, -1].forEach(function (stepDir) {
+            var n = DUAS[(currentIndex + stepDir + DUAS.length) % DUAS.length];
+            if (n && n.img) {
+              var im = new Image();
+              im.src = n.img;
+            }
+          });
+        }
 
+        function step(dir) {
+          if (!DUAS.length) return;
+          currentIndex = (currentIndex + dir + DUAS.length) % DUAS.length;
+          showCurrent();
+        }
+
+        function openZoom(d) {
+          if (isOpen || !d) return;
+          for (var i = 0; i < DUAS.length; i++) {
+            if (DUAS[i].id === d.id) {
+              currentIndex = i;
+              break;
+            }
+          }
+          isOpen = true;
+          zoomer.hidden = false;
+          zoomer.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('zooming');
+          showCurrent();
           try {
             history.pushState({ duaZoom: 1 }, '');
             historyPushed = true;
@@ -598,6 +701,14 @@
           historyPushed = false;
         }
 
+        zoomPrev.addEventListener('click', function (e) {
+          e.stopPropagation();
+          step(-1);
+        });
+        zoomNext.addEventListener('click', function (e) {
+          e.stopPropagation();
+          step(1);
+        });
         zoomClose.addEventListener('click', function (e) {
           e.stopPropagation();
           closeZoom(false);
@@ -606,7 +717,11 @@
           if (isOpen) closeZoom(true);
         });
         window.addEventListener('keydown', function (e) {
-          if (isOpen && (e.key === 'Escape' || e.key === 'Esc')) closeZoom(false);
+          if (!isOpen) return;
+          if (e.key === 'Escape' || e.key === 'Esc') closeZoom(false);
+          else if (zScale <= 1.001 && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) {
+            step(e.key === 'ArrowRight' ? 1 : -1);
+          }
         });
         window.addEventListener('resize', function () {
           if (isOpen) layoutFit();
