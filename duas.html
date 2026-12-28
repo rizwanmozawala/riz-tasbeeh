@@ -564,19 +564,24 @@
           else zoomer.classList.remove('is-zoomed');
         }
 
+        function canScrollY() {
+          return contentH * baseScale * zScale > viewSize().h + 1;
+        }
+
         function clampOffsets() {
           var v = viewSize();
-          if (zScale <= 1.001) {
-            zX = 0;
-            zY = 0;
-            return;
-          }
           var w = contentW * baseScale * zScale;
           var h = contentH * baseScale * zScale;
-          var maxX = Math.max(0, (w - v.w) / 2);
           var maxY = Math.max(0, (h - v.h) / 2);
-          zX = Math.min(maxX, Math.max(-maxX, zX));
           zY = Math.min(maxY, Math.max(-maxY, zY));
+          if (zScale <= 1.001) {
+            // At 1x a long text card can still be dragged up and down to read
+            // it; it never moves sideways, that gesture is for the next dua.
+            zX = 0;
+            return;
+          }
+          var maxX = Math.max(0, (w - v.w) / 2);
+          zX = Math.min(maxX, Math.max(-maxX, zX));
         }
 
         function layoutFit() {
@@ -584,9 +589,9 @@
           contentW = stage.offsetWidth || 1;
           contentH = stage.offsetHeight || 1;
           if (isTextCard) {
-            // Text never gets blown up past its laid-out size; it is only
-            // pulled down to fit the screen height.
-            baseScale = Math.min(1, v.h / contentH);
+            // Text cards sit at their own size: full width, real font size.
+            // A card taller than the screen is read by dragging it up.
+            baseScale = Math.min(1, v.w / contentW);
           } else {
             baseScale = Math.min(v.w / contentW, v.h / contentH);
           }
@@ -675,8 +680,8 @@
             pinchStart.m = m;
             clampOffsets();
             applyTransform();
-          } else if (zScale > 1.001) {
-            zX += dx;
+          } else if (zScale > 1.001 || canScrollY()) {
+            if (zScale > 1.001) zX += dx;
             zY += dy;
             clampOffsets();
             applyTransform();
