@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Duas</title>
+    <meta name="theme-color" content="#f8f0de" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <style>
+      @font-face {
+        font-family: PoppinsCard;
+        src: url(./assets/poppins-600-zEkxB9Mr.woff2) format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: PoppinsCard;
+        src: url(./assets/poppins-700-Qrb0O0WB.woff2) format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #f8f0de;
+      }
+      .dua-root {
+        min-height: 100vh;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 18px 26px;
+        background: linear-gradient(180deg, #fdf8ee, #f8f0de 55%, #f4e9d2);
+        color: #58412b;
+        font-family: PoppinsCard, -apple-system, Helvetica, Arial, sans-serif;
+        text-align: center;
+        border-radius: 24px;
+        box-shadow: inset 0 0 0 1px #d9bf90, inset 0 0 0 8px #fdf8ee, inset 0 0 0 9px #e6d0a6;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .view {
+        width: 100%;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .view[hidden] {
+        display: none;
+      }
+      .dua-head {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        position: relative;
+        padding: 2px 0 0;
+      }
+      .dua-back {
+        position: absolute;
+        left: 0;
+        top: -2px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid #dcc59a;
+        background: #f9f1df;
+        color: #986c23;
+        font-family: inherit;
+        font-size: 22px;
+        line-height: 1;
+        padding: 0 0 4px;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dua-back:active {
+        background: #f6ebd6;
+      }
+      .dua-title {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #986c23;
+        padding: 0 44px;
+        line-height: 1.5;
+      }
+      .dua-title--small {
+        font-size: 15px;
+        letter-spacing: 0.1em;
+      }
+      .dua-sub {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #8a755c;
+      }
+      .dua-list {
+        list-style: none;
+        margin: 2px 0 0;
+        padding: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .dua-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid rgba(152, 108, 35, 0.32);
+        border-radius: 14px;
+        background: #fbf4e6;
+        color: #58412b;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .dua-row:active {
+        background: #f6ebd6;
+      }
+      .dua-dot {
+        flex: 0 0 8px;
+        width: 8px;
+        height: 8px;
+        margin: 0 4px 0 6px;
+        transform: rotate(45deg);
+        background: #d9bf90;
+        border: 1px solid #b98d3f;
+        border-radius: 1px;
+      }
+      .dua-row-text {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .dua-row-name {
+        display: block;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #58412b;
+      }
+      .dua-row-sub {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #8a755c;
+        line-height: 1.45;
+      }
+      .dua-chev {
+        flex: 0 0 auto;
+        color: #b98d3f;
+        font-size: 18px;
+        line-height: 1;
+        padding-left: 2px;
+      }
+      #view-dua {
+        flex: 1 1 auto;
+      }
+      .dua-img-wrap {
+        flex: 1 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 0;
+        padding: 2px 0 4px;
+      }
+      .dua-img {
+        display: block;
+        max-width: 100%;
+        max-height: 76vh;
+        width: auto;
+        height: auto;
+        border-radius: 14px;
+        box-shadow: 0 6px 18px rgba(88, 65, 43, 0.12);
+      }
+      .dua-note {
+        margin: 4px 0 0;
+        max-width: 30em;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #a08a70;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dua-root">
+      <section class="view" id="view-list">
+        <header class="dua-head">
+          <a class="dua-back" href="./" aria-label="Tasbeeh">‹</a>
+          <h1 class="dua-title">Duas</h1>
+          <p class="dua-sub">Dua cards</p>
+        </header>
+        <ul class="dua-list" id="dua-list"></ul>
+        <p class="dua-note">Nayi dua aate hi yahin jud jaayegi.</p>
+      </section>
+
+      <section class="view" id="view-dua" hidden>
+        <header class="dua-head">
+          <button class="dua-back" id="dua-back" type="button" aria-label="Wapas">‹</button>
+          <h1 class="dua-title dua-title--small" id="dua-title"></h1>
+          <p class="dua-sub" id="dua-sub"></p>
+        </header>
+        <div class="dua-img-wrap">
+          <img class="dua-img" id="dua-img" alt="" />
+        </div>
+      </section>
+    </div>
+
+    <script src="./duas.js"></script>
+    <script>
+      (function () {
+        var DUAS = window.DUAS || [];
+        var listEl = document.getElementById('dua-list');
+        var viewList = document.getElementById('view-list');
+        var viewDua = document.getElementById('view-dua');
+        var titleEl = document.getElementById('dua-title');
+        var subEl = document.getElementById('dua-sub');
+        var imgEl = document.getElementById('dua-img');
+        var backEl = document.getElementById('dua-back');
+
+        function findById(id) {
+          for (var i = 0; i < DUAS.length; i++) if (DUAS[i].id === id) return DUAS[i];
+          return null;
+        }
+
+        function buildList() {
+          listEl.innerHTML = '';
+          DUAS.forEach(function (d) {
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dua-row';
+            btn.setAttribute('data-id', d.id);
+
+            var dot = document.createElement('span');
+            dot.className = 'dua-dot';
+            dot.setAttribute('aria-hidden', 'true');
+
+            var txt = document.createElement('span');
+            txt.className = 'dua-row-text';
+            var name = document.createElement('span');
+            name.className = 'dua-row-name';
+            name.textContent = d.name;
+            txt.appendChild(name);
+            if (d.sub) {
+              var sub = document.createElement('span');
+              sub.className = 'dua-row-sub';
+              sub.textContent = d.sub;
+              txt.appendChild(sub);
+            }
+
+            var chev = document.createElement('span');
+            chev.className = 'dua-chev';
+            chev.textContent = '›';
+
+            btn.appendChild(dot);
+            btn.appendChild(txt);
+            btn.appendChild(chev);
+            btn.addEventListener('click', function () {
+              location.hash = '#/dua/' + d.id;
+            });
+            li.appendChild(btn);
+            listEl.appendChild(li);
+          });
+        }
+
+        function showList() {
+          viewDua.hidden = true;
+          viewList.hidden = false;
+          document.title = 'Duas';
+        }
+
+        function showDua(d) {
+          titleEl.textContent = d.name;
+          subEl.textContent = d.sub || '';
+          subEl.hidden = !d.sub;
+          imgEl.src = d.img;
+          imgEl.alt = d.name;
+          viewList.hidden = true;
+          viewDua.hidden = false;
+          document.title = d.name + ' · Duas';
+          window.scrollTo(0, 0);
+        }
+
+        function route() {
+          var m = /^#\/dua\/(.+)$/.exec(location.hash || '');
+          if (m) {
+            var d = findById(decodeURIComponent(m[1]));
+            if (d) return showDua(d);
+          }
+          showList();
+        }
+
+        backEl.addEventListener('click', function () {
+          if (location.hash) location.hash = '';
+          else location.href = './';
+        });
+
+        buildList();
+        route();
+        window.addEventListener('hashchange', route);
+      })();
+    </script>
+  </body>
+</html>
