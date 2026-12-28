@@ -29,7 +29,7 @@ self.addEventListener('fetch', (event) => {
 
     if (networkFirst) {
         event.respondWith(
-            fetch(request)
+            fetch(request, { cache: 'reload' })
                 .then((response) => {
                     const copy = response.clone();
                     const key = request.mode === 'navigate' && isAppShell ? './index.html' : request;
