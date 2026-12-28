@@ -12,12 +12,6 @@ window.DUAS = [
     id: 'chaaron-naam',
     name: 'Chaaron Naamon ki Dua',
     sub: 'Sone se pehle · Sahih Muslim 2713',
-    img: './dua-four-names-sahih-muslim-2713.png'
-  },
-  {
-    id: 'ya-wahhabu-dua',
-    name: 'Ya Wahhabu habli Dua',
-    sub: 'Ya Wahhabu ke baad',
-    img: './assets/dua-panel-353c7f9a.png'
+    img: './dua-four-names-sahih-muslim-2713-d1a500bd.png'
   }
 ];
