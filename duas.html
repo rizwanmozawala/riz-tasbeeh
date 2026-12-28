@@ -54,9 +54,6 @@
         align-items: center;
         gap: 14px;
       }
-      .view[hidden] {
-        display: none;
-      }
       .dua-head {
         width: 100%;
         display: flex;
@@ -98,31 +95,6 @@
         color: #986c23;
         padding: 0 44px;
         line-height: 1.5;
-      }
-      .dua-bar {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 0;
-      }
-      .dua-bar-title {
-        flex: 1 1 auto;
-        min-width: 0;
-        margin: 0;
-        text-align: left;
-        font-size: 13px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: #986c23;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-      }
-      .dua-bar .dua-back {
-        position: static;
-        flex: 0 0 38px;
       }
       .dua-sub {
         margin: 0;
@@ -194,26 +166,6 @@
         line-height: 1;
         padding-left: 2px;
       }
-      #view-dua {
-        flex: 1 1 auto;
-      }
-      .dua-img-wrap {
-        flex: 1 1 auto;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 100%;
-        min-height: 0;
-        padding: 2px 0 4px;
-      }
-      .dua-img {
-        display: block;
-        max-width: 100%;
-        width: 100%;
-        height: auto;
-        border-radius: 14px;
-        box-shadow: 0 6px 18px rgba(88, 65, 43, 0.12);
-      }
       .dua-note {
         margin: 4px 0 0;
         max-width: 30em;
@@ -221,35 +173,6 @@
         font-weight: 600;
         line-height: 1.5;
         color: #a08a70;
-      }
-
-      .dua-img-wrap {
-        position: relative;
-      }
-      .dua-zoom {
-        position: absolute;
-        right: 8px;
-        bottom: 10px;
-        width: 42px;
-        height: 42px;
-        padding: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-radius: 50%;
-        border: 1px solid #dcc59a;
-        background: rgba(253, 248, 238, 0.95);
-        color: #986c23;
-        box-shadow: 0 3px 10px rgba(88, 65, 43, 0.2);
-        cursor: pointer;
-      }
-      .dua-zoom:active {
-        background: #f6ebd6;
-      }
-      .dua-zoom svg {
-        width: 21px;
-        height: 21px;
-        display: block;
       }
       body.zooming {
         overflow: hidden;
@@ -279,6 +202,11 @@
         -webkit-user-drag: none;
         user-select: none;
         pointer-events: none;
+        opacity: 0;
+        transition: opacity 220ms ease-out;
+      }
+      .zoomer-img.is-ready {
+        opacity: 1;
       }
       .zoomer-close {
         position: absolute;
@@ -312,6 +240,11 @@
         letter-spacing: 0.02em;
         color: rgba(243, 227, 194, 0.62);
         pointer-events: none;
+        opacity: 0;
+        transition: opacity 500ms ease-out;
+      }
+      .zoomer-hint.is-on {
+        opacity: 1;
       }
     </style>
   </head>
@@ -324,25 +257,7 @@
           <p class="dua-sub">Dua cards</p>
         </header>
         <ul class="dua-list" id="dua-list"></ul>
-        <p class="dua-note">Nayi dua aate hi yahin jud jaayegi.</p>
-      </section>
-
-      <section class="view" id="view-dua" hidden>
-        <div class="dua-bar">
-          <button class="dua-back" id="dua-back" type="button" aria-label="Wapas">‹</button>
-          <h1 class="dua-bar-title" id="dua-title"></h1>
-        </div>
-        <div class="dua-img-wrap">
-          <img class="dua-img" id="dua-img" alt="" />
-          <button class="dua-zoom" id="dua-zoom" type="button" aria-label="Zoom karke padhein">
-            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <circle cx="10.6" cy="10.6" r="6.4"></circle>
-              <line x1="15.4" y1="15.4" x2="20.4" y2="20.4"></line>
-              <line x1="7.8" y1="10.6" x2="13.4" y2="10.6"></line>
-              <line x1="10.6" y1="7.8" x2="10.6" y2="13.4"></line>
-            </svg>
-          </button>
-        </div>
+        <p class="dua-note">Kisi bhi dua par tap karein - poori screen par khulegi. Pinch ya double tap se zoom.</p>
       </section>
     </div>
 
@@ -356,19 +271,25 @@
       (function () {
         var DUAS = [];
         var listEl = document.getElementById('dua-list');
-        var viewList = document.getElementById('view-list');
-        var viewDua = document.getElementById('view-dua');
-        var titleEl = document.getElementById('dua-title');
-        var imgEl = document.getElementById('dua-img');
-        var backEl = document.getElementById('dua-back');
+        var zoomer = document.getElementById('zoomer');
+        var zoomImg = document.getElementById('zoomer-img');
+        var zoomClose = document.getElementById('zoomer-close');
+        var zoomHint = document.getElementById('zoomer-hint');
 
-        function findById(id) {
-          for (var i = 0; i < DUAS.length; i++) if (DUAS[i].id === id) return DUAS[i];
-          return null;
-        }
+        var MAX_SCALE = 6;
+        var zScale = 1;
+        var zX = 0;
+        var zY = 0;
+        var fitW = 0;
+        var fitH = 0;
+        var isOpen = false;
+        var historyPushed = false;
+        var pointers = {};
+        var pinchStart = null;
+        var lastTap = { t: 0, x: 0, y: 0 };
+        var hintTimer = 0;
 
-        // Note: DUAS is filled by the fetch at the bottom of this script.
-
+        // ---- List --------------------------------------------------------
         function buildList() {
           listEl.innerHTML = '';
           DUAS.forEach(function (d) {
@@ -403,68 +324,17 @@
             btn.appendChild(txt);
             btn.appendChild(chev);
             btn.addEventListener('click', function () {
-              location.hash = '#/dua/' + d.id;
+              openZoom(d);
             });
             li.appendChild(btn);
             listEl.appendChild(li);
           });
         }
 
-        function showList() {
-          viewDua.hidden = true;
-          viewList.hidden = false;
-          document.title = 'Duas';
-        }
-
-        function showDua(d) {
-          titleEl.textContent = d.name;
-          titleEl.title = d.name;
-          imgEl.src = d.img;
-          imgEl.alt = d.name;
-          viewList.hidden = true;
-          viewDua.hidden = false;
-          document.title = d.name + ' · Duas';
-          window.scrollTo(0, 0);
-        }
-
-        function route() {
-          if (isOpen) closeZoom(true);
-          var m = /^#\/dua\/(.+)$/.exec(location.hash || '');
-          if (m) {
-            var d = findById(decodeURIComponent(m[1]));
-            if (d) return showDua(d);
-          }
-          showList();
-        }
-
-        backEl.addEventListener('click', function () {
-          if (location.hash) location.hash = '';
-          else location.href = './';
-        });
-
-        window.addEventListener('hashchange', route);
-
         // ---- Zoom viewer -------------------------------------------------
-        // The viewer is the only place that zooms. It owns its own gestures
-        // (touch-action: none on the overlay) so the page keeps scrolling
-        // normally and the app never pinch-zooms.
-        var zoomer = document.getElementById('zoomer');
-        var zoomImg = document.getElementById('zoomer-img');
-        var zoomClose = document.getElementById('zoomer-close');
-        var zoomBtn = document.getElementById('dua-zoom');
-
-        var MAX_SCALE = 6;
-        var zScale = 1;
-        var zX = 0;
-        var zY = 0;
-        var fitW = 0;
-        var fitH = 0;
-        var isOpen = false;
-        var historyPushed = false;
-        var pointers = {};
-        var pinchStart = null;
-        var lastTap = { t: 0, x: 0, y: 0 };
-
+        // A tap on a list row opens the card fullscreen here. The viewer owns
+        // its own gestures (touch-action: none on the overlay) so the page
+        // keeps scrolling normally and the app never pinch-zooms.
         function viewSize() {
           return {
             w: zoomer.clientWidth || window.innerWidth,
@@ -602,8 +472,8 @@
 
         if (window.PointerEvent) {
           zoomer.addEventListener('pointerdown', function (e) {
-            // Let the close button (and anything else marked) take its own taps:
-            // capturing the pointer on the overlay would retarget the click.
+            // Let the close button take its own tap: capturing the pointer on
+            // the overlay would retarget the click.
             if (e.target && e.target.closest && e.target.closest('[data-no-gesture]')) return;
             try { zoomer.setPointerCapture(e.pointerId); } catch (err) {}
             onDown(e.pointerId, e.clientX, e.clientY);
@@ -662,10 +532,20 @@
           toggleZoomAt(e.clientX - rect.left, e.clientY - rect.top);
         });
 
-        function openZoom() {
-          if (isOpen || !imgEl.getAttribute('src')) return;
-          zoomImg.src = imgEl.currentSrc || imgEl.src;
-          zoomImg.alt = imgEl.alt || '';
+        function showHint() {
+          zoomHint.classList.add('is-on');
+          if (hintTimer) window.clearTimeout(hintTimer);
+          hintTimer = window.setTimeout(function () {
+            zoomHint.classList.remove('is-on');
+          }, 2600);
+        }
+
+        function openZoom(d) {
+          if (isOpen || !d) return;
+          isOpen = true;
+          zoomImg.classList.remove('is-ready');
+          zoomImg.alt = d.name || '';
+          zoomImg.src = d.img;
           zScale = 1;
           zX = 0;
           zY = 0;
@@ -675,10 +555,18 @@
           zoomer.hidden = false;
           zoomer.setAttribute('aria-hidden', 'false');
           document.body.classList.add('zooming');
-          isOpen = true;
+          document.title = (d.name || 'Dua') + ' · Duas';
+          showHint();
+
+          var ready = function () {
+            zoomImg.classList.add('is-ready');
+            layoutFit();
+          };
+          zoomImg.onload = ready;
+          if (zoomImg.complete && zoomImg.naturalWidth) ready();
           layoutFit();
-          if (!zoomImg.complete) zoomImg.addEventListener('load', layoutFit);
           window.requestAnimationFrame(layoutFit);
+
           try {
             history.pushState({ duaZoom: 1 }, '');
             historyPushed = true;
@@ -693,6 +581,9 @@
           zoomer.hidden = true;
           zoomer.setAttribute('aria-hidden', 'true');
           document.body.classList.remove('zooming');
+          document.title = 'Duas';
+          zoomHint.classList.remove('is-on');
+          if (hintTimer) window.clearTimeout(hintTimer);
           pointers = {};
           pinchStart = null;
           zScale = 1;
@@ -707,11 +598,6 @@
           historyPushed = false;
         }
 
-        zoomBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          openZoom();
-        });
-        imgEl.addEventListener('click', openZoom);
         zoomClose.addEventListener('click', function (e) {
           e.stopPropagation();
           closeZoom(false);
@@ -733,11 +619,9 @@
           .then(function (list) {
             DUAS = Array.isArray(list) ? list : [];
             buildList();
-            route();
           })
           .catch(function () {
             buildList();
-            showList();
           });
       })();
     </script>
