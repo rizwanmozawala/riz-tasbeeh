@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <title>Duas</title>
     <meta name="theme-color" content="#f8f0de" />
     <link rel="manifest" href="./manifest.webmanifest" />
@@ -222,6 +222,97 @@
         line-height: 1.5;
         color: #a08a70;
       }
+
+      .dua-img-wrap {
+        position: relative;
+      }
+      .dua-zoom {
+        position: absolute;
+        right: 8px;
+        bottom: 10px;
+        width: 42px;
+        height: 42px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid #dcc59a;
+        background: rgba(253, 248, 238, 0.95);
+        color: #986c23;
+        box-shadow: 0 3px 10px rgba(88, 65, 43, 0.2);
+        cursor: pointer;
+      }
+      .dua-zoom:active {
+        background: #f6ebd6;
+      }
+      .dua-zoom svg {
+        width: 21px;
+        height: 21px;
+        display: block;
+      }
+      body.zooming {
+        overflow: hidden;
+      }
+      .zoomer {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #1d1408;
+        overflow: hidden;
+        touch-action: none;
+        overscroll-behavior: contain;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+      .zoomer[hidden] {
+        display: none;
+      }
+      .zoomer-img {
+        display: block;
+        transform-origin: 50% 50%;
+        will-change: transform;
+        touch-action: none;
+        -webkit-user-drag: none;
+        user-select: none;
+        pointer-events: none;
+      }
+      .zoomer-close {
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 10px);
+        right: 12px;
+        z-index: 2;
+        width: 44px;
+        height: 44px;
+        padding: 0 0 3px;
+        border-radius: 50%;
+        border: 1px solid rgba(217, 191, 144, 0.5);
+        background: rgba(29, 20, 8, 0.72);
+        color: #f3e3c2;
+        font-family: inherit;
+        font-size: 24px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .zoomer-hint {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+        margin: 0;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: rgba(243, 227, 194, 0.62);
+        pointer-events: none;
+      }
     </style>
   </head>
   <body>
@@ -243,8 +334,22 @@
         </div>
         <div class="dua-img-wrap">
           <img class="dua-img" id="dua-img" alt="" />
+          <button class="dua-zoom" id="dua-zoom" type="button" aria-label="Zoom karke padhein">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="10.6" cy="10.6" r="6.4"></circle>
+              <line x1="15.4" y1="15.4" x2="20.4" y2="20.4"></line>
+              <line x1="7.8" y1="10.6" x2="13.4" y2="10.6"></line>
+              <line x1="10.6" y1="7.8" x2="10.6" y2="13.4"></line>
+            </svg>
+          </button>
         </div>
       </section>
+    </div>
+
+    <div class="zoomer" id="zoomer" hidden aria-hidden="true">
+      <button class="zoomer-close" id="zoomer-close" type="button" aria-label="Band karein">&times;</button>
+      <img class="zoomer-img" id="zoomer-img" alt="" decoding="async" />
+      <p class="zoomer-hint" id="zoomer-hint">Pinch ya double tap se zoom</p>
     </div>
 
     <script>
@@ -323,6 +428,7 @@
         }
 
         function route() {
+          if (isOpen) closeZoom(true);
           var m = /^#\/dua\/(.+)$/.exec(location.hash || '');
           if (m) {
             var d = findById(decodeURIComponent(m[1]));
@@ -337,6 +443,284 @@
         });
 
         window.addEventListener('hashchange', route);
+
+        // ---- Zoom viewer -------------------------------------------------
+        // The viewer is the only place that zooms. It owns its own gestures
+        // (touch-action: none on the overlay) so the page keeps scrolling
+        // normally and the app never pinch-zooms.
+        var zoomer = document.getElementById('zoomer');
+        var zoomImg = document.getElementById('zoomer-img');
+        var zoomClose = document.getElementById('zoomer-close');
+        var zoomBtn = document.getElementById('dua-zoom');
+
+        var MAX_SCALE = 6;
+        var zScale = 1;
+        var zX = 0;
+        var zY = 0;
+        var fitW = 0;
+        var fitH = 0;
+        var isOpen = false;
+        var historyPushed = false;
+        var pointers = {};
+        var pinchStart = null;
+        var lastTap = { t: 0, x: 0, y: 0 };
+
+        function viewSize() {
+          return {
+            w: zoomer.clientWidth || window.innerWidth,
+            h: zoomer.clientHeight || window.innerHeight
+          };
+        }
+
+        function applyTransform() {
+          zoomImg.style.transform =
+            'translate3d(' + zX + 'px,' + zY + 'px,0) scale(' + zScale + ')';
+        }
+
+        function clampOffsets() {
+          var v = viewSize();
+          if (zScale <= 1.001) {
+            zX = 0;
+            zY = 0;
+            return;
+          }
+          var maxX = Math.max(0, (fitW * zScale - v.w) / 2);
+          var maxY = Math.max(0, (fitH * zScale - v.h) / 2);
+          zX = Math.min(maxX, Math.max(-maxX, zX));
+          zY = Math.min(maxY, Math.max(-maxY, zY));
+        }
+
+        function layoutFit() {
+          var v = viewSize();
+          var nw = zoomImg.naturalWidth || 0;
+          var nh = zoomImg.naturalHeight || 0;
+          if (nw && nh) {
+            var r = Math.min(v.w / nw, v.h / nh);
+            fitW = Math.max(1, Math.round(nw * r));
+            fitH = Math.max(1, Math.round(nh * r));
+          } else {
+            fitW = v.w;
+            fitH = v.h;
+          }
+          zoomImg.style.width = fitW + 'px';
+          zoomImg.style.height = fitH + 'px';
+          clampOffsets();
+          applyTransform();
+        }
+
+        // Scale around a point (screen coords inside the overlay).
+        function setScale(next, px, py) {
+          next = Math.min(MAX_SCALE, Math.max(1, next));
+          var v = viewSize();
+          var cx = v.w / 2;
+          var cy = v.h / 2;
+          var mx = typeof px === 'number' ? px : cx;
+          var my = typeof py === 'number' ? py : cy;
+          var ratio = next / zScale;
+          zX = mx - cx - ((mx - cx - zX) * ratio);
+          zY = my - cy - ((my - cy - zY) * ratio);
+          zScale = next;
+          clampOffsets();
+          applyTransform();
+        }
+
+        function pointerList() {
+          var out = [];
+          for (var k in pointers) if (pointers.hasOwnProperty(k)) out.push(pointers[k]);
+          return out;
+        }
+
+        function dist(a, b) {
+          var dx = a.x - b.x;
+          var dy = a.y - b.y;
+          return Math.sqrt(dx * dx + dy * dy);
+        }
+
+        function midPoint(a, b) {
+          return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+        }
+
+        function toggleZoomAt(x, y) {
+          if (zScale > 1.05) setScale(1);
+          else setScale(3, x, y);
+        }
+
+        function onDown(id, x, y) {
+          if (!isOpen) return;
+          pointers[id] = { x: x, y: y };
+          var pts = pointerList();
+          if (pts.length === 1) {
+            var now = Date.now();
+            if (
+              now - lastTap.t < 320 &&
+              Math.abs(x - lastTap.x) < 34 &&
+              Math.abs(y - lastTap.y) < 34
+            ) {
+              var rect = zoomer.getBoundingClientRect();
+              toggleZoomAt(x - rect.left, y - rect.top);
+              lastTap.t = 0;
+              return;
+            }
+            lastTap = { t: now, x: x, y: y };
+          }
+          if (pts.length === 2) {
+            pinchStart = { d: dist(pts[0], pts[1]), s: zScale, m: midPoint(pts[0], pts[1]) };
+          }
+        }
+
+        function onMove(id, x, y) {
+          if (!isOpen || !pointers[id]) return;
+          var prev = pointers[id];
+          var dx = x - prev.x;
+          var dy = y - prev.y;
+          pointers[id] = { x: x, y: y };
+          var pts = pointerList();
+          if (pts.length >= 2 && pinchStart) {
+            var d = dist(pts[0], pts[1]);
+            var m = midPoint(pts[0], pts[1]);
+            var rect = zoomer.getBoundingClientRect();
+            if (pinchStart.d > 4) {
+              setScale(pinchStart.s * (d / pinchStart.d), m.x - rect.left, m.y - rect.top);
+            }
+            zX += m.x - pinchStart.m.x;
+            zY += m.y - pinchStart.m.y;
+            pinchStart.m = m;
+            clampOffsets();
+            applyTransform();
+          } else if (zScale > 1.001) {
+            zX += dx;
+            zY += dy;
+            clampOffsets();
+            applyTransform();
+          }
+        }
+
+        function onUp(id) {
+          delete pointers[id];
+          if (pointerList().length < 2) pinchStart = null;
+        }
+
+        if (window.PointerEvent) {
+          zoomer.addEventListener('pointerdown', function (e) {
+            try { zoomer.setPointerCapture(e.pointerId); } catch (err) {}
+            onDown(e.pointerId, e.clientX, e.clientY);
+          });
+          zoomer.addEventListener('pointermove', function (e) {
+            if (!isOpen) return;
+            if (e.cancelable) e.preventDefault();
+            onMove(e.pointerId, e.clientX, e.clientY);
+          });
+          zoomer.addEventListener('pointerup', function (e) { onUp(e.pointerId); });
+          zoomer.addEventListener('pointercancel', function (e) { onUp(e.pointerId); });
+        } else {
+          var touchMap = function (t) { return { id: t.identifier, x: t.clientX, y: t.clientY }; };
+          zoomer.addEventListener('touchstart', function (e) {
+            if (!isOpen) return;
+            if (e.cancelable) e.preventDefault();
+            for (var i = 0; i < e.changedTouches.length; i++) {
+              var t = touchMap(e.changedTouches[i]);
+              onDown(t.id, t.x, t.y);
+            }
+          }, { passive: false });
+          zoomer.addEventListener('touchmove', function (e) {
+            if (!isOpen) return;
+            if (e.cancelable) e.preventDefault();
+            for (var i = 0; i < e.changedTouches.length; i++) {
+              var t = touchMap(e.changedTouches[i]);
+              onMove(t.id, t.x, t.y);
+            }
+          }, { passive: false });
+          var endTouch = function (e) {
+            for (var i = 0; i < e.changedTouches.length; i++) onUp(e.changedTouches[i].identifier);
+          };
+          zoomer.addEventListener('touchend', endTouch);
+          zoomer.addEventListener('touchcancel', endTouch);
+        }
+
+        // Belt and braces for iOS: keep the page itself from scrolling or
+        // pinch-zooming while the overlay is up.
+        zoomer.addEventListener('touchmove', function (e) {
+          if (isOpen && e.cancelable) e.preventDefault();
+        }, { passive: false });
+
+        zoomer.addEventListener('wheel', function (e) {
+          if (!isOpen) return;
+          e.preventDefault();
+          var rect = zoomer.getBoundingClientRect();
+          var factor = e.deltaY < 0 ? 1.15 : 1 / 1.15;
+          setScale(zScale * factor, e.clientX - rect.left, e.clientY - rect.top);
+        }, { passive: false });
+
+        zoomer.addEventListener('dblclick', function (e) {
+          if (!isOpen) return;
+          e.preventDefault();
+          var rect = zoomer.getBoundingClientRect();
+          toggleZoomAt(e.clientX - rect.left, e.clientY - rect.top);
+        });
+
+        function openZoom() {
+          if (isOpen || !imgEl.getAttribute('src')) return;
+          zoomImg.src = imgEl.currentSrc || imgEl.src;
+          zoomImg.alt = imgEl.alt || '';
+          zScale = 1;
+          zX = 0;
+          zY = 0;
+          pointers = {};
+          pinchStart = null;
+          lastTap = { t: 0, x: 0, y: 0 };
+          zoomer.hidden = false;
+          zoomer.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('zooming');
+          isOpen = true;
+          layoutFit();
+          if (!zoomImg.complete) zoomImg.addEventListener('load', layoutFit);
+          window.requestAnimationFrame(layoutFit);
+          try {
+            history.pushState({ duaZoom: 1 }, '');
+            historyPushed = true;
+          } catch (err) {
+            historyPushed = false;
+          }
+        }
+
+        function closeZoom(fromHistory) {
+          if (!isOpen) return;
+          isOpen = false;
+          zoomer.hidden = true;
+          zoomer.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('zooming');
+          pointers = {};
+          pinchStart = null;
+          zScale = 1;
+          zX = 0;
+          zY = 0;
+          applyTransform();
+          if (!fromHistory && historyPushed) {
+            historyPushed = false;
+            history.back();
+            return;
+          }
+          historyPushed = false;
+        }
+
+        zoomBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          openZoom();
+        });
+        imgEl.addEventListener('click', openZoom);
+        zoomClose.addEventListener('click', function (e) {
+          e.stopPropagation();
+          closeZoom(false);
+        });
+        window.addEventListener('popstate', function () {
+          if (isOpen) closeZoom(true);
+        });
+        window.addEventListener('keydown', function (e) {
+          if (isOpen && (e.key === 'Escape' || e.key === 'Esc')) closeZoom(false);
+        });
+        window.addEventListener('resize', function () {
+          if (isOpen) layoutFit();
+        });
 
         // Data is fetched with no-store so a new dua shows up on the next open,
         // never a stale copy from the browser or the service worker cache.
