@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Duas - preview</title>
+    <meta name="theme-color" content="#f8f0de" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <style>
+      @font-face {
+        font-family: PoppinsCard;
+        src: url(./assets/poppins-600-zEkxB9Mr.woff2) format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: PoppinsCard;
+        src: url(./assets/poppins-700-Qrb0O0WB.woff2) format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #f8f0de;
+      }
+      .dua-root {
+        min-height: 100vh;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 18px 26px;
+        background: linear-gradient(180deg, #fdf8ee, #f8f0de 55%, #f4e9d2);
+        color: #58412b;
+        font-family: PoppinsCard, -apple-system, Helvetica, Arial, sans-serif;
+        text-align: center;
+        border-radius: 24px;
+        box-shadow: inset 0 0 0 1px #d9bf90, inset 0 0 0 8px #fdf8ee, inset 0 0 0 9px #e6d0a6;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .view {
+        width: 100%;
+        max-width: 420px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+      .dua-head {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        position: relative;
+        padding: 2px 0 0;
+      }
+      .dua-back {
+        position: absolute;
+        left: 0;
+        top: -2px;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid #dcc59a;
+        background: #f9f1df;
+        color: #986c23;
+        font-family: inherit;
+        font-size: 22px;
+        line-height: 1;
+        padding: 0 0 4px;
+        cursor: pointer;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .dua-title {
+        margin: 0;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #986c23;
+        padding: 0 44px;
+        line-height: 1.5;
+      }
+      .dua-sub {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 600;
+        color: #8a755c;
+      }
+      .dua-list {
+        list-style: none;
+        margin: 2px 0 0;
+        padding: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .dua-sec {
+        margin: 10px 0 0;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #a08a70;
+        text-align: left;
+        padding-left: 4px;
+      }
+      .dua-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid rgba(152, 108, 35, 0.32);
+        border-radius: 14px;
+        background: #fbf4e6;
+        color: #58412b;
+        font-family: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+      .dua-num {
+        flex: 0 0 22px;
+        font-size: 11px;
+        font-weight: 700;
+        color: #b98d3f;
+        text-align: center;
+      }
+      .dua-row-text {
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .dua-row-name {
+        display: block;
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+        color: #58412b;
+      }
+      .dua-row-sub {
+        display: block;
+        margin-top: 2px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #8a755c;
+        line-height: 1.45;
+      }
+      .dua-chev {
+        flex: 0 0 auto;
+        color: #b98d3f;
+        font-size: 18px;
+      }
+      .dua-note {
+        margin: 4px 0 0;
+        max-width: 30em;
+        font-size: 10.5px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #a08a70;
+      }
+      body.zooming {
+        overflow: hidden;
+      }
+      .zoomer {
+        position: fixed;
+        inset: 0;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+        background: #1d1408;
+        overflow: hidden;
+        touch-action: none;
+        overscroll-behavior: contain;
+      }
+      .zoomer[hidden] {
+        display: none;
+      }
+      .zoomer-top {
+        position: relative;
+        flex: 0 0 auto;
+        padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .zoomer-title {
+        flex: 1 1 auto;
+        margin: 0;
+        padding: 0 4px;
+        text-align: center;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        line-height: 1.45;
+        color: rgba(243, 227, 194, 0.82);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .zoomer-btn {
+        flex: 0 0 auto;
+        height: 36px;
+        min-width: 36px;
+        padding: 0 12px;
+        border-radius: 18px;
+        border: 1px solid rgba(217, 191, 144, 0.5);
+        background: rgba(29, 20, 8, 0.72);
+        color: #f3e3c2;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .zoomer-btn.is-on {
+        background: #f3e3c2;
+        color: #3a2a18;
+        border-color: #f3e3c2;
+      }
+      .zoomer-body {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4px 12px 18px;
+      }
+      .sheet {
+        width: 100%;
+        max-width: 420px;
+        max-height: 100%;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        box-sizing: border-box;
+        border-radius: 16px;
+        border: 1px solid #d9bf90;
+        background: linear-gradient(180deg, #fdf8ee, #f8f0de 60%, #f4e9d2);
+        box-shadow: inset 0 0 0 6px #fdf8ee, inset 0 0 0 7px #e6d0a6;
+        padding: 18px 16px 16px;
+        text-align: center;
+        color: #3a2a18;
+      }
+      .sheet-title {
+        margin: 0;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #986c23;
+        line-height: 1.5;
+      }
+      .sheet-rule {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin: 12px auto 0;
+        width: 72%;
+      }
+      .sheet-rule::before,
+      .sheet-rule::after {
+        content: "";
+        flex: 1 1 auto;
+        height: 1px;
+        background: #dcc59a;
+      }
+      .sheet-rule span {
+        width: 6px;
+        height: 6px;
+        transform: rotate(45deg);
+        background: #d9bf90;
+        border: 1px solid #b98d3f;
+      }
+      .sheet-arabic {
+        margin: 14px 0 0;
+        direction: rtl;
+      }
+      .sheet-arabic p {
+        margin: 0 0 14px;
+        font-size: 31px;
+        line-height: 2.05;
+        font-weight: 500;
+        color: #33240f;
+        font-family: "Noto Naskh Arabic", "Traditional Arabic", "Geeza Pro", "Al Bayan", serif;
+      }
+      .sheet-arabic p:last-child {
+        margin-bottom: 0;
+      }
+      .sheet-trans {
+        margin: 14px 0 0;
+        font-size: 15px;
+        line-height: 1.95;
+        font-weight: 600;
+        color: #5f4a35;
+      }
+      .sheet-trans p {
+        margin: 0 0 12px;
+      }
+      .sheet-trans p:last-child {
+        margin-bottom: 0;
+      }
+      .sheet-foot {
+        margin: 14px 0 0;
+        font-size: 9.5px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: #a08a70;
+        line-height: 1.5;
+      }
+      .sheet-img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+      .sheet-empty {
+        margin: 18px 0;
+        font-size: 12px;
+        font-weight: 600;
+        color: #8a755c;
+        line-height: 1.6;
+      }
+      .zoomer-nav {
+        position: absolute;
+        top: 50%;
+        margin-top: -22px;
+        z-index: 2;
+        width: 40px;
+        height: 40px;
+        padding: 0 0 3px;
+        border-radius: 50%;
+        border: 1px solid rgba(217, 191, 144, 0.45);
+        background: rgba(29, 20, 8, 0.62);
+        color: #f3e3c2;
+        font-family: inherit;
+        font-size: 22px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+      }
+      .zoomer-prev {
+        left: 2px;
+      }
+      .zoomer-next {
+        right: 2px;
+      }
+      .preview-tag {
+        position: fixed;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 8px);
+        z-index: 70;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.55);
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="dua-root">
+      <section class="view" id="view-list">
+        <header class="dua-head">
+          <a class="dua-back" href="./" aria-label="Tasbeeh">‹</a>
+          <h1 class="dua-title">Duas</h1>
+          <p class="dua-sub">Preview</p>
+        </header>
+        <ul class="dua-list" id="dua-list"></ul>
+        <p class="dua-note">Tap a dua. On the dua page the Arabic is bigger, the tarjuma is hidden, and TRANS shows it.</p>
+      </section>
+    </div>
+
+    <div class="zoomer" id="zoomer" hidden aria-hidden="true">
+      <div class="zoomer-top">
+        <button class="zoomer-btn" id="zoomer-trans" type="button">Trans</button>
+        <p class="zoomer-title" id="zoomer-title"></p>
+        <button class="zoomer-btn" id="zoomer-close" type="button" aria-label="Band karein">&times;</button>
+      </div>
+      <div class="zoomer-body" id="zoomer-body">
+        <div class="sheet" id="sheet"></div>
+      </div>
+      <button class="zoomer-nav zoomer-prev" id="zoomer-prev" type="button" aria-label="Pichli dua">‹</button>
+      <button class="zoomer-nav zoomer-next" id="zoomer-next" type="button" aria-label="Agli dua">›</button>
+    </div>
+    <div class="preview-tag">preview</div>
+
+    <script>
+      (function () {
+        var DUAS = [];
+        var TEXT = {};
+        var listEl = document.getElementById('dua-list');
+        var zoomer = document.getElementById('zoomer');
+        var sheet = document.getElementById('sheet');
+        var zoomTitle = document.getElementById('zoomer-title');
+        var transBtn = document.getElementById('zoomer-trans');
+        var closeBtn = document.getElementById('zoomer-close');
+        var prevBtn = document.getElementById('zoomer-prev');
+        var nextBtn = document.getElementById('zoomer-next');
+        var currentIndex = 0;
+        var showTrans = false;
+
+        function buildList() {
+          listEl.innerHTML = '';
+          var curSec = null;
+          var n = 0;
+          DUAS.forEach(function (d) {
+            if (d.section && d.section !== curSec) {
+              curSec = d.section;
+              n = 0;
+              var head = document.createElement('li');
+              head.className = 'dua-sec';
+              head.textContent = d.section;
+              listEl.appendChild(head);
+            }
+            n++;
+            var li = document.createElement('li');
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'dua-row';
+            var num = document.createElement('span');
+            num.className = 'dua-num';
+            num.textContent = String(n);
+            var txt = document.createElement('span');
+            txt.className = 'dua-row-text';
+            var name = document.createElement('span');
+            name.className = 'dua-row-name';
+            name.textContent = d.name;
+            txt.appendChild(name);
+            if (d.sub) {
+              var sub = document.createElement('span');
+              sub.className = 'dua-row-sub';
+              sub.textContent = d.sub;
+              txt.appendChild(sub);
+            }
+            var chev = document.createElement('span');
+            chev.className = 'dua-chev';
+            chev.textContent = '›';
+            btn.appendChild(num);
+            btn.appendChild(txt);
+            btn.appendChild(chev);
+            btn.addEventListener('click', function () {
+              open(d);
+            });
+            li.appendChild(btn);
+            listEl.appendChild(li);
+          });
+        }
+
+        function rule() {
+          var r = document.createElement('div');
+          r.className = 'sheet-rule';
+          r.appendChild(document.createElement('span'));
+          return r;
+        }
+
+        function render() {
+          var d = DUAS[currentIndex];
+          if (!d) return;
+          var t = TEXT[d.id];
+          sheet.innerHTML = '';
+          sheet.scrollTop = 0;
+
+          var title = document.createElement('p');
+          title.className = 'sheet-title';
+          title.textContent = d.name || '';
+          sheet.appendChild(title);
+          sheet.appendChild(rule());
+
+          if (t) {
+            var block = document.createElement('div');
+            block.className = showTrans ? 'sheet-trans' : 'sheet-arabic';
+            var lines = showTrans ? t.translation : t.arabic;
+            lines.forEach(function (line) {
+              var p = document.createElement('p');
+              p.textContent = line;
+              block.appendChild(p);
+            });
+            sheet.appendChild(block);
+            if (t.footer) {
+              sheet.appendChild(rule());
+              var foot = document.createElement('p');
+              foot.className = 'sheet-foot';
+              foot.textContent = t.footer;
+              sheet.appendChild(foot);
+            }
+          } else if (d.imgs && d.imgs.length) {
+            var im = document.createElement('img');
+            im.className = 'sheet-img';
+            im.src = d.imgs[0];
+            im.alt = d.name || '';
+            sheet.appendChild(im);
+            if (d.imgs.length > 1) {
+              var note = document.createElement('p');
+              note.className = 'sheet-empty';
+              note.textContent = 'Is dua ke ' + d.imgs.length + ' cards hain - preview mein pehla card dikh raha hai.';
+              sheet.appendChild(note);
+            }
+          } else {
+            var empty = document.createElement('p');
+            empty.className = 'sheet-empty';
+            empty.textContent = 'Is dua ka text abhi nahi hai.';
+            sheet.appendChild(empty);
+          }
+
+          var hasText = !!t;
+          transBtn.hidden = !hasText;
+          transBtn.textContent = showTrans ? 'Arabic' : 'Trans';
+          transBtn.classList.toggle('is-on', showTrans);
+          zoomTitle.textContent = d.name || '';
+          document.title = (d.name || 'Dua') + ' · Duas preview';
+        }
+
+        function open(d) {
+          for (var i = 0; i < DUAS.length; i++) {
+            if (DUAS[i].id === d.id) {
+              currentIndex = i;
+              break;
+            }
+          }
+          showTrans = false;
+          zoomer.hidden = false;
+          zoomer.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('zooming');
+          render();
+        }
+
+        function close() {
+          zoomer.hidden = true;
+          zoomer.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('zooming');
+          document.title = 'Duas - preview';
+        }
+
+        function step(dir) {
+          if (!DUAS.length) return;
+          currentIndex = (currentIndex + dir + DUAS.length) % DUAS.length;
+          showTrans = false;
+          render();
+        }
+
+        transBtn.addEventListener('click', function () {
+          showTrans = !showTrans;
+          render();
+        });
+        closeBtn.addEventListener('click', close);
+        prevBtn.addEventListener('click', function () { step(-1); });
+        nextBtn.addEventListener('click', function () { step(1); });
+        window.addEventListener('keydown', function (e) {
+          if (zoomer.hidden) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowRight') step(1);
+          else if (e.key === 'ArrowLeft') step(-1);
+        });
+
+        Promise.all([
+          fetch('./duas.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : []; }),
+          fetch('./duas-text.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : {}; })
+        ]).then(function (res) {
+          DUAS = Array.isArray(res[0]) ? res[0] : [];
+          TEXT = res[1] || {};
+          buildList();
+        }).catch(function () {
+          buildList();
+        });
+      })();
+    </script>
+  </body>
+</html>
