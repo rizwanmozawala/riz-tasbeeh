@@ -1,125 +1,5 @@
 [
   {
-    "id": "chaaron-naam",
-    "name": "Chaaron Naamon ki Dua",
-    "sub": "Sone se pehle · Sahih Muslim 2713",
-    "img": "./dua-four-names-sahih-muslim-2713-d1a500bd.png"
-  },
-  {
-    "id": "rehmat-kushayish",
-    "name": "Rehmat aur Kushayish ki Dua",
-    "sub": "Rehmat, ummeed aur kushayish ke liye",
-    "img": "./rehmat-aur-kushayish-ki-dua.jpg"
-  },
-  {
-    "id": "hifazat",
-    "name": "Hifazat ki Dua",
-    "sub": "Aage, peeche, daayein, baayein aur upar se hifazat",
-    "img": "./hifazat-ki-dua.jpg"
-  },
-  {
-    "id": "kamzori-taqat",
-    "name": "Kamzori aur Taqat ki Dua",
-    "sub": "",
-    "img": "./kamzori-aur-taqat-ki-dua.jpg"
-  },
-  {
-    "id": "dua-of-treasure",
-    "name": "Dua of Treasure",
-    "sub": "Shaddad bin Aws · Ahmad, Tirmidhi, Nasa'i",
-    "img": "./card-treasure.png"
-  },
-  {
-    "id": "badwi-ki-dua",
-    "name": "Badwi ki Dua",
-    "sub": "Imam Awza'i ka athar · hadith nahi",
-    "img": "./card-badwi-ki-dua.png"
-  },
-  {
-    "id": "ya-rabbi-lakal-hamd",
-    "name": "Ya Rabbi Lakal Hamd",
-    "sub": "Ibn Majah 3801 · sanad par ikhtilaf",
-    "img": "./card-ya-rabbi-lakal-hamd.png"
-  },
-  {
-    "id": "isme-azam",
-    "name": "Isme Azam ki Dua",
-    "sub": "Sunan Abu Dawud 1495",
-    "img": "./card-isme-azam-ki-dua.png"
-  },
-  {
-    "id": "muaz-ibne-jabal",
-    "name": "Muaz Ibne Jabal ki Dua",
-    "sub": "Qarz aur pareshani ke liye · Muaz ibne Jabal",
-    "img": "./card-muaz-ibne-jabal-ki-dua.png"
-  },
-  {
-    "id": "aasani",
-    "name": "Aasani ki Dua",
-    "sub": "Har maamle mein aasani aur kamiyabi ke liye",
-    "imgs": [
-      "./aasani.png"
-    ]
-  },
-  {
-    "id": "sayyidul-istighfar",
-    "name": "Sayyidul Istighfar",
-    "sub": "Maafi maangne ki sab se behtareen dua",
-    "imgs": [
-      "./sayyidul-istighfar-1.png",
-      "./sayyidul-istighfar-2.png",
-      "./sayyidul-istighfar-3.png"
-    ]
-  },
-  {
-    "id": "hifazat-bala",
-    "name": "Hifazat ki Dua (bala se)",
-    "sub": "Duniya ki har bala aur aakhirat ke azab se",
-    "imgs": [
-      "./hifazat-bala.png"
-    ]
-  },
-  {
-    "id": "namaz-ke-baad",
-    "name": "Namaz ke Baad ki Dua",
-    "sub": "Har farz namaz ke baad padhein",
-    "imgs": [
-      "./namaz-ke-baad-1.png",
-      "./namaz-ke-baad-2.png"
-    ]
-  },
-  {
-    "id": "isme-azam-khaas",
-    "name": "Isme Azam ki Khaas Dua",
-    "sub": "Jis naam se dua ki jaye to qubool hoti hai",
-    "imgs": [
-      "./isme-azam-khaas-1.png",
-      "./isme-azam-khaas-2.png"
-    ]
-  },
-  {
-    "id": "khair-aur-jannat",
-    "name": "Khair aur Jannat ki Dua",
-    "sub": "Har bhalaai ka sawaal, har buraai se panah",
-    "imgs": [
-      "./khair-aur-jannat-1.png",
-      "./khair-aur-jannat-2.png",
-      "./khair-aur-jannat-3.png",
-      "./khair-aur-jannat-4.png",
-      "./khair-aur-jannat-5.png"
-    ]
-  },
-  {
-    "id": "aafiyat",
-    "name": "Aafiyat ki Dua",
-    "sub": "Deen, duniya, ghar aur maal ki hifazat",
-    "imgs": [
-      "./aafiyat-1.png",
-      "./aafiyat-2.png",
-      "./aafiyat-3.png"
-    ]
-  },
-  {
     "id": "subah-shaam",
     "name": "Subah-Shaam ki Hifazat",
     "sub": "Fajr aur Maghrib ke baad padhne ka amal",
@@ -131,6 +11,146 @@
       "./subah-shaam-5.png",
       "./subah-shaam-6.png",
       "./subah-shaam-7.png"
-    ]
+    ],
+    "section": "Subah-Shaam ke Azkar"
+  },
+  {
+    "id": "chaaron-naam",
+    "name": "Sone se Pehle ki Dua",
+    "sub": "Hifazat, qarz se nijaat aur ghina",
+    "imgs": [
+      "./sone-se-pehle-1.png",
+      "./sone-se-pehle-2.png"
+    ],
+    "section": "Evening Azkar"
+  },
+  {
+    "id": "namaz-ke-baad",
+    "name": "Namaz ke Baad ki Dua",
+    "sub": "Har farz namaz ke baad padhein",
+    "imgs": [
+      "./namaz-ke-baad-1.png",
+      "./namaz-ke-baad-2.png"
+    ],
+    "section": "Namaz ke Baad"
+  },
+  {
+    "id": "isme-azam",
+    "name": "Isme Azam ki Dua",
+    "sub": "Allahumma inni as'aluka bi-anna lakal hamd · Abu Dawud 1495",
+    "img": "./card-isme-azam-ki-dua.png",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "isme-azam-khaas",
+    "name": "Isme Azam ki Khaas Dua",
+    "sub": "Ash-hadu annaka antallah · Abu Dawud 1493, Tirmidhi 3475",
+    "imgs": [
+      "./isme-azam-khaas-1.png",
+      "./isme-azam-khaas-2.png"
+    ],
+    "section": "Aam Duain"
+  },
+  {
+    "id": "rehmat-kushayish",
+    "name": "Rehmat aur Kushayish ki Dua",
+    "sub": "Rehmat, ummeed aur kushayish ke liye",
+    "img": "./rehmat-aur-kushayish-ki-dua.jpg",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "hifazat",
+    "name": "Hifazat ki Dua (har taraf se)",
+    "sub": "Aage, peeche, daayein, baayein aur upar se · Ibn Majah 3871, Abu Dawud 5074",
+    "img": "./hifazat-ki-dua.jpg",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "kamzori-taqat",
+    "name": "Kamzori aur Taqat ki Dua",
+    "sub": "Kamzori ki quwwat maangne ki dua",
+    "img": "./kamzori-aur-taqat-ki-dua.jpg",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "dua-of-treasure",
+    "name": "Dua of Treasure",
+    "sub": "Shaddad bin Aws · Ahmad, Tirmidhi, Nasa'i",
+    "img": "./card-treasure.png",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "badwi-ki-dua",
+    "name": "Badwi ki Dua",
+    "sub": "Imam Awza'i ka athar · hadith nahi",
+    "img": "./card-badwi-ki-dua.png",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "ya-rabbi-lakal-hamd",
+    "name": "Ya Rabbi Lakal Hamd",
+    "sub": "Ibn Majah 3801 · sanad par ikhtilaf",
+    "img": "./card-ya-rabbi-lakal-hamd.png",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "muaz-ibne-jabal",
+    "name": "Muaz Ibne Jabal ki Dua",
+    "sub": "Qarz aur pareshani ke liye · Muaz ibne Jabal",
+    "img": "./card-muaz-ibne-jabal-ki-dua.png",
+    "section": "Aam Duain"
+  },
+  {
+    "id": "aasani",
+    "name": "Aasani ki Dua",
+    "sub": "Har maamle mein aasani aur kamiyabi ke liye",
+    "imgs": [
+      "./aasani.png"
+    ],
+    "section": "Aam Duain"
+  },
+  {
+    "id": "sayyidul-istighfar",
+    "name": "Sayyidul Istighfar",
+    "sub": "Maafi maangne ki sab se behtareen dua",
+    "imgs": [
+      "./sayyidul-istighfar-1.png",
+      "./sayyidul-istighfar-2.png",
+      "./sayyidul-istighfar-3.png"
+    ],
+    "section": "Aam Duain"
+  },
+  {
+    "id": "hifazat-bala",
+    "name": "Bala se Hifazat ki Dua",
+    "sub": "Duniya ki har bala aur aakhirat ke azab se",
+    "imgs": [
+      "./hifazat-bala.png"
+    ],
+    "section": "Aam Duain"
+  },
+  {
+    "id": "khair-aur-jannat",
+    "name": "Khair aur Jannat ki Dua",
+    "sub": "Har bhalaai ka sawaal, har buraai se panah",
+    "imgs": [
+      "./khair-aur-jannat-1.png",
+      "./khair-aur-jannat-2.png",
+      "./khair-aur-jannat-3.png",
+      "./khair-aur-jannat-4.png",
+      "./khair-aur-jannat-5.png"
+    ],
+    "section": "Aam Duain"
+  },
+  {
+    "id": "aafiyat",
+    "name": "Aafiyat ki Dua",
+    "sub": "Deen, duniya, ghar aur maal ki hifazat",
+    "imgs": [
+      "./aafiyat-1.png",
+      "./aafiyat-2.png",
+      "./aafiyat-3.png"
+    ],
+    "section": "Aam Duain"
   }
 ]

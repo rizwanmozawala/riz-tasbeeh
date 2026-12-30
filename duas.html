@@ -140,6 +140,35 @@
         border: 1px solid #b98d3f;
         border-radius: 1px;
       }
+      .dua-num {
+        flex: 0 0 auto;
+        min-width: 22px;
+        height: 22px;
+        box-sizing: border-box;
+        padding: 0 4px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid rgba(185, 141, 63, 0.55);
+        border-radius: 7px;
+        background: #fdf8ec;
+        color: #a8792c;
+        font-size: 11px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        line-height: 1;
+      }
+      .dua-sec {
+        margin: 16px 2px 0;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        color: #a8792c;
+        line-height: 1.4;
+      }
+      .dua-sec:first-child {
+        margin-top: 2px;
+      }
       .dua-row-text {
         flex: 1 1 auto;
         min-width: 0;
@@ -184,7 +213,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #1d1408;
+        background: linear-gradient(180deg, #fdf8ee, #f8f0de 55%, #f4e9d2);
+        box-shadow: inset 0 0 0 1px #d9bf90, inset 0 0 0 8px #fdf8ee, inset 0 0 0 9px #e6d0a6;
         overflow: hidden;
         touch-action: none;
         overscroll-behavior: contain;
@@ -194,8 +224,89 @@
       .zoomer[hidden] {
         display: none;
       }
+      .zoomer-status {
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 54px);
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 30px);
+        left: 0;
+        right: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        padding: 0 58px;
+        box-sizing: border-box;
+        text-align: center;
+        color: #8a5a17;
+        font-size: 13px;
+        font-weight: 600;
+        line-height: 1.5;
+        pointer-events: none;
+      }
+      .zoomer-status[hidden] {
+        display: none;
+      }
+      .zoomer-spin {
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 2px solid rgba(152, 108, 35, 0.22);
+        border-top-color: #986c23;
+        animation: zspin 0.9s linear infinite;
+      }
+      .zoomer-spin[hidden] {
+        display: none;
+      }
+      @keyframes zspin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .zoomer-retry {
+        pointer-events: auto;
+        margin-top: 2px;
+        padding: 10px 18px;
+        border: 1px solid rgba(152, 108, 35, 0.55);
+        border-radius: 999px;
+        background: #fdf8ee;
+        color: #7d4f12;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        cursor: pointer;
+      }
+      .zoomer-retry[hidden] {
+        display: none;
+      }
+      .zoomer-body {
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 54px);
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 30px);
+        left: 0;
+        right: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0 12px;
+        box-sizing: border-box;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        touch-action: none;
+      }
       .zoomer-stage {
         flex: none;
+        width: 100%;
+        max-width: 520px;
+        /* Centred in the sheet when the card fits; auto margins collapse to 0
+           when it is taller than the sheet, so it starts at the first line and
+           the sheet scrolls. */
+        margin-top: auto;
+        margin-bottom: auto;
         transform-origin: 50% 50%;
         will-change: transform;
         opacity: 0;
@@ -207,8 +318,9 @@
       .stage-img {
         display: block;
         width: 100%;
-        height: 100%;
+        height: auto;
         border-radius: 14px;
+        box-shadow: 0 0 0 1px #e6d0a6, 0 2px 10px rgba(88, 65, 43, 0.08);
         -webkit-user-drag: none;
         pointer-events: none;
       }
@@ -221,9 +333,9 @@
         height: 44px;
         padding: 0 0 3px;
         border-radius: 50%;
-        border: 1px solid rgba(217, 191, 144, 0.5);
-        background: rgba(29, 20, 8, 0.72);
-        color: #f3e3c2;
+        border: 1px solid #dcc59a;
+        background: #f9f1df;
+        color: #986c23;
         font-family: inherit;
         font-size: 24px;
         line-height: 1;
@@ -242,7 +354,7 @@
         font-size: 11px;
         font-weight: 600;
         letter-spacing: 0.02em;
-        color: rgba(243, 227, 194, 0.62);
+        color: #a08a70;
         pointer-events: none;
         opacity: 0;
         transition: opacity 500ms ease-out;
@@ -267,7 +379,7 @@
         letter-spacing: 0.14em;
         text-transform: uppercase;
         line-height: 1.45;
-        color: rgba(243, 227, 194, 0.82);
+        color: #986c23;
       }
       .zoomer-nav {
         position: absolute;
@@ -278,9 +390,9 @@
         height: 44px;
         padding: 0 0 3px;
         border-radius: 50%;
-        border: 1px solid rgba(217, 191, 144, 0.45);
-        background: rgba(29, 20, 8, 0.62);
-        color: #f3e3c2;
+        border: 1px solid #dcc59a;
+        background: #f9f1df;
+        color: #986c23;
         font-family: inherit;
         font-size: 24px;
         line-height: 1;
@@ -322,7 +434,14 @@
       </div>
       <button class="zoomer-nav zoomer-prev" id="zoomer-prev" type="button" aria-label="Pichli dua" data-no-gesture>&lsaquo;</button>
       <button class="zoomer-nav zoomer-next" id="zoomer-next" type="button" aria-label="Agli dua" data-no-gesture>&rsaquo;</button>
-      <div class="zoomer-stage" id="zoomer-stage"></div>
+      <div class="zoomer-body" id="zoomer-body">
+        <div class="zoomer-stage" id="zoomer-stage"></div>
+      </div>
+      <div class="zoomer-status" id="zoomer-status" hidden>
+        <span class="zoomer-spin" id="zoomer-spin" aria-hidden="true"></span>
+        <span id="zoomer-status-text">Card khul raha hai&hellip;</span>
+        <button class="zoomer-retry" id="zoomer-retry" type="button" data-no-gesture hidden>Dobara koshish karein</button>
+      </div>
       <p class="zoomer-hint" id="zoomer-hint">Pinch ya double tap se zoom &middot; swipe se aage</p>
     </div>
 
@@ -332,11 +451,20 @@
         var listEl = document.getElementById('dua-list');
         var zoomer = document.getElementById('zoomer');
         var stage = document.getElementById('zoomer-stage');
+        var body = document.getElementById('zoomer-body');
         var zoomClose = document.getElementById('zoomer-close');
         var zoomHint = document.getElementById('zoomer-hint');
         var zoomTitle = document.getElementById('zoomer-title');
         var zoomPrev = document.getElementById('zoomer-prev');
         var zoomNext = document.getElementById('zoomer-next');
+        var statusEl = document.getElementById('zoomer-status');
+        var statusText = document.getElementById('zoomer-status-text');
+        var statusSpin = document.getElementById('zoomer-spin');
+        var statusRetry = document.getElementById('zoomer-retry');
+        var loadToken = 0;
+        var loadTimer = 0;
+        var preloadRefs = [];
+        var currentImg = null;
 
         var MAX_SCALE = 6;
         var zScale = 1;
@@ -355,20 +483,33 @@
         var currentIndex = 0;
         var cardIndex = 0;
         var swipeStart = null;
+        var downBackdrop = false;
 
         // ---- List --------------------------------------------------------
         function buildList() {
           listEl.innerHTML = '';
-          DUAS.forEach(function (d) {
+          var curSec = null;
+          var secNum = 0;
+          DUAS.forEach(function (d, i) {
+            if (d.section && d.section !== curSec) {
+              curSec = d.section;
+              secNum = 0;
+              var head = document.createElement('li');
+              head.className = 'dua-sec';
+              head.textContent = d.section;
+              listEl.appendChild(head);
+            }
+            secNum++;
             var li = document.createElement('li');
             var btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'dua-row';
             btn.setAttribute('data-id', d.id);
 
-            var dot = document.createElement('span');
-            dot.className = 'dua-dot';
-            dot.setAttribute('aria-hidden', 'true');
+            var num = document.createElement('span');
+            num.className = 'dua-num';
+            num.textContent = String(secNum);
+            num.setAttribute('aria-hidden', 'true');
 
             var txt = document.createElement('span');
             txt.className = 'dua-row-text';
@@ -387,7 +528,7 @@
             chev.className = 'dua-chev';
             chev.textContent = '›';
 
-            btn.appendChild(dot);
+            btn.appendChild(num);
             btn.appendChild(txt);
             btn.appendChild(chev);
             btn.addEventListener('click', function () {
@@ -414,49 +555,48 @@
           stage.style.transform =
             'translate3d(' + zX + 'px,' + zY + 'px,0) scale(' + s + ')';
           // Chevrons and swipes are for the 1x view only: zoomed in they would
-          // sit on the dua and fight the pan.
-          if (zScale > 1.001) zoomer.classList.add('is-zoomed');
-          else zoomer.classList.remove('is-zoomed');
+          // sit on the dua and fight the pan. Zoomed in the sheet stops
+          // scrolling; back at 1x it scrolls again.
+          if (zScale > 1.001) {
+            zoomer.classList.add('is-zoomed');
+            body.style.overflow = 'hidden';
+          } else {
+            zoomer.classList.remove('is-zoomed');
+            body.style.overflow = 'auto';
+          }
         }
 
         function canScrollY() {
-          return contentH * baseScale * zScale > viewSize().h + 1;
+          return body.scrollHeight > body.clientHeight + 1;
         }
 
         function clampOffsets() {
-          var v = viewSize();
-          var w = contentW * baseScale * zScale;
-          var h = contentH * baseScale * zScale;
-          var maxY = Math.max(0, (h - v.h) / 2);
-          zY = Math.min(maxY, Math.max(-maxY, zY));
           if (zScale <= 1.001) {
-            // At 1x a long text card can still be dragged up and down to read
-            // it; it never moves sideways, that gesture is for the next dua.
+            // At 1x the card sits in the sheet at its own size and the sheet
+            // scrolls; nothing is translated.
             zX = 0;
+            zY = 0;
             return;
           }
+          var v = viewSize();
+          var w = contentW * zScale;
+          var h = contentH * zScale;
           var maxX = Math.max(0, (w - v.w) / 2);
+          var maxY = Math.max(0, (h - v.h) / 2);
           zX = Math.min(maxX, Math.max(-maxX, zX));
+          zY = Math.min(maxY, Math.max(-maxY, zY));
         }
 
         function layoutFit() {
-          var v = viewSize();
+          // The card is laid out by CSS at the sheet's width (the image keeps
+          // its own aspect ratio), so 1x needs no transform at all. Only the
+          // pinch/double-tap zoom uses scale, and it starts from 1.
           contentW = stage.offsetWidth || 1;
           contentH = stage.offsetHeight || 1;
-          if (isTextCard) {
-            // Text cards sit at their own size: full width, real font size.
-            // A card taller than the screen is read by dragging it up.
-            baseScale = Math.min(1, v.w / contentW);
-          } else {
-            baseScale = Math.min(v.w / contentW, v.h / contentH);
-          }
-          if (zScale <= 1.001 && contentH * baseScale > v.h) {
-            // A long card starts at its first line, not cut off at the top.
-            zY = (contentH * baseScale - v.h) / 2;
+          baseScale = 1;
+          if (zScale <= 1.001) {
             zX = 0;
-          } else if (zScale <= 1.001) {
             zY = 0;
-            zX = 0;
           }
           clampOffsets();
           applyTransform();
@@ -543,11 +683,14 @@
             pinchStart.m = m;
             clampOffsets();
             applyTransform();
-          } else if (zScale > 1.001 || canScrollY()) {
-            if (zScale > 1.001) zX += dx;
+          } else if (zScale > 1.001) {
+            zX += dx;
             zY += dy;
             clampOffsets();
             applyTransform();
+          } else if (canScrollY()) {
+            // 1x and the card is taller than the sheet: drag scrolls it.
+            body.scrollTop -= dy;
           }
         }
 
@@ -561,9 +704,20 @@
             var dt = Date.now() - swipeStart.t;
             if (zScale <= 1.001 && dt < 800 && Math.abs(dx) > 50 && Math.abs(dy) < 55) {
               step(dx < 0 ? 1 : -1);
+            } else if (
+              downBackdrop &&
+              zScale <= 1.001 &&
+              dt < 500 &&
+              Math.abs(dx) < 14 &&
+              Math.abs(dy) < 14
+            ) {
+              // A tap on the cream around the card closes the sheet, from any
+              // state: loading, loaded or failed.
+              closeZoom(false);
             }
           }
           swipeStart = null;
+          downBackdrop = false;
         }
 
         if (window.PointerEvent) {
@@ -571,6 +725,7 @@
             // Let the close button and the chevrons take their own taps:
             // capturing the pointer on the overlay would retarget the click.
             if (e.target && e.target.closest && e.target.closest('[data-no-gesture]')) return;
+            downBackdrop = e.target === zoomer || e.target === body;
             try { zoomer.setPointerCapture(e.pointerId); } catch (err) {}
             onDown(e.pointerId, e.clientX, e.clientY);
           });
@@ -586,6 +741,7 @@
           zoomer.addEventListener('touchstart', function (e) {
             if (!isOpen) return;
             if (e.target && e.target.closest && e.target.closest('[data-no-gesture]')) return;
+            downBackdrop = e.target === zoomer || e.target === body;
             if (e.cancelable) e.preventDefault();
             for (var i = 0; i < e.changedTouches.length; i++) {
               var t = touchMap(e.changedTouches[i]);
@@ -641,6 +797,73 @@
           return d.img ? [d.img] : [];
         }
 
+        // A card that never paints must never leave a blank sheet: the sheet
+        // says what is happening from the first frame, and offers a retry.
+        function setStatus(kind) {
+          if (!statusEl) return;
+          if (kind === 'none') {
+            statusEl.hidden = true;
+            return;
+          }
+          statusEl.hidden = false;
+          statusSpin.hidden = kind === 'error';
+          statusRetry.hidden = kind === 'loading';
+          if (kind === 'loading') {
+            statusText.textContent = 'Card khul raha hai\u2026';
+          } else if (kind === 'slow') {
+            statusText.textContent = 'Thodi der lag rahi hai\u2026 card aa raha hai.';
+          } else {
+            statusText.textContent = 'Card load nahi hua. Internet check karke dobara koshish karein.';
+          }
+        }
+
+        function watchLoad(token) {
+          if (loadTimer) window.clearTimeout(loadTimer);
+          loadTimer = window.setTimeout(function () {
+            if (token === loadToken && !stage.classList.contains('is-ready')) setStatus('slow');
+          }, 8000);
+        }
+
+        function bindLoad(im, token) {
+          im.onload = function () {
+            if (token !== loadToken) return;
+            if (loadTimer) {
+              window.clearTimeout(loadTimer);
+              loadTimer = 0;
+            }
+            setStatus('none');
+            stage.classList.add('is-ready');
+            layoutFit();
+          };
+          im.onerror = function () {
+            if (token !== loadToken) return;
+            if (loadTimer) {
+              window.clearTimeout(loadTimer);
+              loadTimer = 0;
+            }
+            // A broken image would otherwise print its alt text across the
+            // sheet; the status line says what happened instead.
+            im.remove();
+            setStatus('error');
+            layoutFit();
+          };
+        }
+
+        function retryCard() {
+          var im = currentImg;
+          if (!im) return;
+          var base = im.getAttribute('data-src');
+          if (!base) return;
+          loadToken++;
+          var token = loadToken;
+          stage.classList.remove('is-ready');
+          setStatus('loading');
+          bindLoad(im, token);
+          watchLoad(token);
+          if (!im.parentNode) stage.appendChild(im);
+          im.src = base + (base.indexOf('?') < 0 ? '?' : '&') + 'r=' + Date.now();
+        }
+
         function buildStage(d, ci) {
           var cards = cardsOf(d);
           stage.innerHTML = '';
@@ -651,22 +874,32 @@
           zX = 0;
           zY = 0;
           isTextCard = false;
+          body.scrollTop = 0;
+          body.style.overflow = 'auto';
+
+          // Sizing comes from the stylesheet, never from the image: a card that
+          // is slow or fails cannot leave the sheet mis-measured.
+          loadToken++;
+          var token = loadToken;
 
           var im = document.createElement('img');
           im.className = 'stage-img';
           im.alt = d.name || '';
           im.decoding = 'async';
-          im.onload = function () {
-            stage.style.width = im.naturalWidth + 'px';
-            stage.style.height = im.naturalHeight + 'px';
-            stage.classList.add('is-ready');
-            layoutFit();
-          };
-          im.src = cards[ci];
+          var src = cards[ci];
+          currentImg = im;
+          if (src) im.setAttribute('data-src', src);
+          bindLoad(im, token);
+          setStatus('loading');
+          watchLoad(token);
+          im.src = src;
           stage.appendChild(im);
           if (im.complete && im.naturalWidth) {
-            stage.style.width = im.naturalWidth + 'px';
-            stage.style.height = im.naturalHeight + 'px';
+            if (loadTimer) {
+              window.clearTimeout(loadTimer);
+              loadTimer = 0;
+            }
+            setStatus('none');
             stage.classList.add('is-ready');
           }
           layoutFit();
@@ -700,8 +933,13 @@
           var cards = cardsOf(d);
           var src = cards[ci];
           if (!src) return;
+          // Keep a reference: an Image the browser can collect mid-flight never
+          // finishes loading, and the next swipe lands on a blank card.
           var im = new Image();
+          im.decoding = 'async';
           im.src = src;
+          preloadRefs.push(im);
+          if (preloadRefs.length > 6) preloadRefs.shift();
         }
 
         // One flat run of cards: the last card of a dua hands over to the
@@ -756,8 +994,16 @@
           pointers = {};
           pinchStart = null;
           zScale = 1;
+          loadToken++;
+          if (loadTimer) {
+            window.clearTimeout(loadTimer);
+            loadTimer = 0;
+          }
+          setStatus('none');
           zX = 0;
           zY = 0;
+          body.scrollTop = 0;
+          body.style.overflow = 'auto';
           applyTransform();
           if (!fromHistory && historyPushed) {
             historyPushed = false;
@@ -779,6 +1025,12 @@
           e.stopPropagation();
           closeZoom(false);
         });
+        if (statusRetry) {
+          statusRetry.addEventListener('click', function (e) {
+            e.stopPropagation();
+            retryCard();
+          });
+        }
         window.addEventListener('popstate', function () {
           if (isOpen) closeZoom(true);
         });
