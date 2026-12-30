@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Duas - preview</title>
+    <meta name="theme-color" content="#f8f0de" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <style>
+      @font-face {
+        font-family: PoppinsCard;
+        src: url(./assets/poppins-600-zEkxB9Mr.woff2) format("woff2");
+        font-weight: 600;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: PoppinsCard;
+        src: url(./assets/poppins-700-Qrb0O0WB.woff2) format("woff2");
+        font-weight: 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      html, body { margin: 0; min-height: 100%; background: #f8f0de; }
+      .dua-root {
+        min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column;
+        align-items: center; gap: 14px; padding: 18px 18px 26px;
+        background: linear-gradient(180deg, #fdf8ee, #f8f0de 55%, #f4e9d2);
+        color: #58412b; font-family: PoppinsCard, -apple-system, Helvetica, Arial, sans-serif;
+        text-align: center; border-radius: 24px;
+        box-shadow: inset 0 0 0 1px #d9bf90, inset 0 0 0 8px #fdf8ee, inset 0 0 0 9px #e6d0a6;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .view { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+      .dua-head { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 3px; position: relative; padding: 2px 0 0; }
+      .dua-back {
+        position: absolute; left: 0; top: -2px; width: 38px; height: 38px; border-radius: 50%;
+        border: 1px solid #dcc59a; background: #f9f1df; color: #986c23; font-family: inherit;
+        font-size: 22px; line-height: 1; padding: 0 0 4px; cursor: pointer; text-decoration: none;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .dua-title { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #986c23; padding: 0 44px; line-height: 1.5; }
+      .dua-sub { margin: 0; font-size: 11px; font-weight: 600; color: #8a755c; }
+      .dua-list { list-style: none; margin: 2px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 10px; }
+      .dua-sec { margin: 10px 0 0; font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #a08a70; text-align: left; padding-left: 4px; }
+      .dua-row {
+        display: flex; align-items: center; gap: 12px; width: 100%; box-sizing: border-box;
+        padding: 10px 12px; border: 1px solid rgba(152, 108, 35, 0.32); border-radius: 14px;
+        background: #fbf4e6; color: #58412b; font-family: inherit; text-align: left; cursor: pointer;
+      }
+      .dua-num { flex: 0 0 22px; font-size: 11px; font-weight: 700; color: #b98d3f; text-align: center; }
+      .dua-row-text { flex: 1 1 auto; min-width: 0; }
+      .dua-row-name { display: block; font-size: 15px; font-weight: 700; line-height: 1.35; color: #58412b; }
+      .dua-row-sub { display: block; margin-top: 2px; font-size: 11px; font-weight: 600; color: #8a755c; line-height: 1.45; }
+      .dua-chev { flex: 0 0 auto; color: #b98d3f; font-size: 18px; }
+      .dua-note { margin: 4px 0 0; max-width: 30em; font-size: 10.5px; font-weight: 600; line-height: 1.5; color: #a08a70; }
+      body.zooming { overflow: hidden; }
+      .zoomer { position: fixed; inset: 0; z-index: 60; display: flex; flex-direction: column; background: #1d1408; overflow: hidden; touch-action: none; overscroll-behavior: contain; }
+      .zoomer[hidden] { display: none; }
+      .zoomer-top { position: relative; flex: 0 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px 8px; display: flex; align-items: center; gap: 8px; }
+      .zoomer-title { flex: 1 1 auto; margin: 0; padding: 0 4px; text-align: center; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.45; color: rgba(243, 227, 194, 0.82); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .zoomer-btn {
+        flex: 0 0 auto; height: 36px; min-width: 36px; padding: 0 12px; border-radius: 18px;
+        border: 1px solid rgba(217, 191, 144, 0.5); background: rgba(29, 20, 8, 0.72); color: #f3e3c2;
+        font-family: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+      .zoomer-btn.is-on { background: #f3e3c2; color: #3a2a18; border-color: #f3e3c2; }
+      .zoomer-body { flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 4px 12px 18px; position: relative; }
+      .stage { flex: none; transform-origin: 50% 50%; will-change: transform; }
+      .stage img { display: block; width: 100%; height: 100%; border-radius: 12px; -webkit-user-drag: none; pointer-events: none; }
+      .zoomer-body.paged { overflow-y: auto; -webkit-overflow-scrolling: touch; align-items: flex-start; }
+      .stage.paged { display: flex; flex-direction: column; gap: 10px; transform: none !important; }
+      .stage.paged img { height: auto; width: 100%; flex: 0 0 auto; }
+      .transheet {
+        width: 100%; max-width: 420px; max-height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch;
+        box-sizing: border-box; border-radius: 16px; border: 1px solid #d9bf90;
+        background: linear-gradient(180deg, #fdf8ee, #f8f0de 60%, #f4e9d2);
+        box-shadow: inset 0 0 0 6px #fdf8ee, inset 0 0 0 7px #e6d0a6;
+        padding: 18px 16px 16px; text-align: center;
+      }
+      .transheet[hidden] { display: none; }
+      .transheet h2 { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #986c23; }
+      .transheet p { margin: 12px 0 0; font-size: 16px; line-height: 2; font-weight: 600; color: #5f4a35; }
+      .transheet p:last-child { margin-bottom: 0; }
+      .transheet .foot { margin-top: 14px; font-size: 9.5px; color: #a08a70; }
+      .zoomer-nav {
+        position: absolute; top: 50%; margin-top: -20px; z-index: 2; width: 40px; height: 40px; padding: 0 0 3px;
+        border-radius: 50%; border: 1px solid rgba(217, 191, 144, 0.45); background: rgba(29, 20, 8, 0.62);
+        color: #f3e3c2; font-family: inherit; font-size: 22px; line-height: 1;
+        display: flex; align-items: center; justify-content: center; cursor: pointer;
+      }
+      .zoomer-prev { left: 2px; }
+      .zoomer-next { right: 2px; }
+      .preview-tag { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); z-index: 70; font-size: 9px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.5); pointer-events: none; }
+    </style>
+  </head>
+  <body>
+    <div class="dua-root">
+      <section class="view" id="view-list">
+        <header class="dua-head">
+          <a class="dua-back" href="./" aria-label="Tasbeeh">‹</a>
+          <h1 class="dua-title">Duas</h1>
+          <p class="dua-sub">Preview</p>
+        </header>
+        <ul class="dua-list" id="dua-list"></ul>
+        <p class="dua-note">Arabic bada, tarjuma chhupa hua. Dua page par TRANS tap karein to poora tarjuma Hinglish mein.</p>
+      </section>
+    </div>
+
+    <div class="zoomer" id="zoomer" hidden aria-hidden="true">
+      <div class="zoomer-top">
+        <button class="zoomer-btn" id="zoomer-trans" type="button">Trans</button>
+        <p class="zoomer-title" id="zoomer-title"></p>
+        <button class="zoomer-btn" id="zoomer-close" type="button" aria-label="Band karein">&times;</button>
+      </div>
+      <div class="zoomer-body" id="zoomer-body">
+        <div class="stage" id="stage"></div>
+        <div class="transheet" id="transheet" hidden></div>
+      </div>
+      <button class="zoomer-nav zoomer-prev" id="zoomer-prev" type="button" aria-label="Pichli dua">‹</button>
+      <button class="zoomer-nav zoomer-next" id="zoomer-next" type="button" aria-label="Agli dua">›</button>
+    </div>
+    <div class="preview-tag">preview</div>
+
+    <script>
+      (function () {
+        var DUAS = [];
+        var listEl = document.getElementById('dua-list');
+        var zoomer = document.getElementById('zoomer');
+        var stage = document.getElementById('stage');
+        var card = document.getElementById('card');
+        var transheet = document.getElementById('transheet');
+        var zoomTitle = document.getElementById('zoomer-title');
+        var transBtn = document.getElementById('zoomer-trans');
+        var closeBtn = document.getElementById('zoomer-close');
+        var prevBtn = document.getElementById('zoomer-prev');
+        var nextBtn = document.getElementById('zoomer-next');
+        var bodyEl = document.getElementById('zoomer-body');
+        var idx = 0, showTrans = false;
+        var baseScale = 1, zScale = 1, zX = 0, zY = 0, nw = 0, nh = 0;
+
+        function buildList() {
+          listEl.innerHTML = '';
+          var cur = null, n = 0;
+          DUAS.forEach(function (d) {
+            if (d.section && d.section !== cur) {
+              cur = d.section; n = 0;
+              var h = document.createElement('li');
+              h.className = 'dua-sec';
+              h.textContent = d.section;
+              listEl.appendChild(h);
+            }
+            n++;
+            var li = document.createElement('li');
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'dua-row';
+            var num = document.createElement('span'); num.className = 'dua-num'; num.textContent = String(n);
+            var txt = document.createElement('span'); txt.className = 'dua-row-text';
+            var nm = document.createElement('span'); nm.className = 'dua-row-name'; nm.textContent = d.name;
+            txt.appendChild(nm);
+            if (d.sub) { var s = document.createElement('span'); s.className = 'dua-row-sub'; s.textContent = d.sub; txt.appendChild(s); }
+            var ch = document.createElement('span'); ch.className = 'dua-chev'; ch.textContent = '›';
+            b.appendChild(num); b.appendChild(txt); b.appendChild(ch);
+            b.addEventListener('click', function () { open(d); });
+            li.appendChild(b);
+            listEl.appendChild(li);
+          });
+        }
+
+        function layout() {
+          var vw = bodyEl.clientWidth - 24, vh = bodyEl.clientHeight - 22;
+          if (stage.classList.contains('paged')) {
+            stage.style.width = vw + 'px';
+            stage.style.height = 'auto';
+            return;
+          }
+          if (!nw || !nh) return;
+          baseScale = Math.min(vw / nw, vh / nh);
+          stage.style.width = nw + 'px';
+          stage.style.height = nh + 'px';
+          zScale = 1; zX = 0; zY = 0;
+          apply();
+        }
+
+        function apply() {
+          if (stage.classList.contains('paged')) return;
+          stage.style.transform = 'translate3d(' + zX + 'px,' + zY + 'px,0) scale(' + (baseScale * zScale) + ')';
+        }
+
+        function render() {
+          var d = DUAS[idx];
+          showTrans = false;
+          transBtn.classList.remove('is-on');
+          transBtn.textContent = 'Trans';
+          zoomTitle.textContent = d.name;
+          stage.classList.remove('paged');
+          bodyEl.classList.remove('paged');
+          stage.innerHTML = '';
+          card = null;
+          if (d.imgs.length > 1) {
+            stage.classList.add('paged');
+            bodyEl.classList.add('paged');
+            d.imgs.forEach(function (src) {
+              var im = document.createElement('img');
+              im.src = src; im.alt = d.name;
+              stage.appendChild(im);
+            });
+            layout();
+          } else {
+            var im = document.createElement('img');
+            im.id = 'card';
+            card = im;
+            im.onload = function () { nw = im.naturalWidth; nh = im.naturalHeight; layout(); };
+            im.src = d.imgs[0];
+            im.alt = d.name;
+            stage.appendChild(im);
+            if (im.complete && im.naturalWidth) { nw = im.naturalWidth; nh = im.naturalHeight; layout(); }
+          }
+          transheet.hidden = true;
+          transBtn.hidden = !(d.trans && d.trans.length);
+          stage.hidden = false;
+        }
+
+        function renderTrans() {
+          var d = DUAS[idx];
+          transheet.innerHTML = '';
+          var h = document.createElement('h2');
+          h.textContent = d.name;
+          transheet.appendChild(h);
+          (d.trans || []).forEach(function (line) {
+            var p = document.createElement('p');
+            p.textContent = line;
+            transheet.appendChild(p);
+          });
+          if (d.footer) {
+            var f = document.createElement('p');
+            f.className = 'foot';
+            f.textContent = d.footer;
+            transheet.appendChild(f);
+          }
+        }
+
+        function open(d) {
+          for (var i = 0; i < DUAS.length; i++) if (DUAS[i].id === d.id) { idx = i; break; }
+          zoomer.hidden = false;
+          zoomer.setAttribute('aria-hidden', 'false');
+          document.body.classList.add('zooming');
+          render();
+        }
+
+        function close() {
+          zoomer.hidden = true;
+          zoomer.setAttribute('aria-hidden', 'true');
+          document.body.classList.remove('zooming');
+        }
+
+        function step(dir) {
+          idx = (idx + dir + DUAS.length) % DUAS.length;
+          render();
+        }
+
+        transBtn.addEventListener('click', function () {
+          var d = DUAS[idx];
+          if (!d.trans || !d.trans.length) return;
+          showTrans = !showTrans;
+          if (showTrans) {
+            renderTrans();
+            transheet.hidden = false;
+            stage.hidden = true;
+            transBtn.textContent = 'Arabic';
+            transBtn.classList.add('is-on');
+          } else {
+            transheet.hidden = true;
+            stage.hidden = false;
+            transBtn.textContent = 'Trans';
+            transBtn.classList.remove('is-on');
+          }
+        });
+        closeBtn.addEventListener('click', close);
+        prevBtn.addEventListener('click', function () { step(-1); });
+        nextBtn.addEventListener('click', function () { step(1); });
+        zoomer.addEventListener('dblclick', function (e) {
+          if (showTrans || stage.classList.contains('paged')) return;
+          zScale = zScale > 1.05 ? 1 : 2.6;
+          if (zScale === 1) { zX = 0; zY = 0; }
+          apply();
+        });
+        window.addEventListener('keydown', function (e) {
+          if (zoomer.hidden) return;
+          if (e.key === 'Escape') close();
+          else if (e.key === 'ArrowRight') step(1);
+          else if (e.key === 'ArrowLeft') step(-1);
+        });
+        window.addEventListener('resize', function () { if (!zoomer.hidden && !showTrans) layout(); });
+
+        DUAS = [{"id": "subah-shaam", "name": "Subah-Shaam ki Hifazat", "sub": "Fajr aur Maghrib ke baad padhne ka amal", "section": "Subah-Shaam ke Azkar", "imgs": ["./new-subah-shaam-1.png", "./new-subah-shaam-2.png"], "trans": ["Allah sab se bada hai, Allah sab se bada hai, Allah sab se bada hai", "Allah ke naam se, apni jaan aur apne deen par; Allah ke naam se, apne ghar walon aur apne maal par", "Allah ke naam se, har us cheez par jo mere Rab ne mujhe di; Allah ke naam se jo behtareen naam hai; Allah ke naam se jo zameen aur aasman ka Rab hai", "Us Allah ke naam se jiske naam ke saath koi dard nuqsan nahi deta; Allah ke naam se main ne shuru kiya aur Allah par bharosa kiya; Allah mera Rab hai, main uske saath kisi ko shareek nahi karta", "Aye Allah! Main Tujh se Tere us bhale ka sawaal karta hoon jo Tere siwa koi nahi deta. Teri panah paane wala aziiz hai, Tera shaan buland hai, aur Tere siwa koi maabood nahi", "Mujhe har buraai se, aur shaitan mardood se, apni panah aur apni amaan mein rakh", "Aye Allah! Main har us cheez se Tera sahara maangta hoon jo Tu ne paida ki, aur unse Teri hifazat mein rehta hoon", "Surah Ikhlas: Aye Allah! Tu akela aur be-niyaz hai, na kisi ko janam diya, na kisi se paida hua, aur uska koi humsar nahi"], "footer": "Ibn as-Sunni, 'Amal al-Yawm wal-Laylah · sanad za'eef"}, {"id": "chaaron-naam", "name": "Sone se Pehle ki Dua", "sub": "Hifazat, qarz se nijaat aur ghina", "section": "Evening Azkar", "imgs": ["./new-chaaron-naam.png"], "trans": ["Aye Allah! Saat aasmanon ke Rab, zameen ke Rab, aur Arsh-e-Azeem ke Rab", "Aye hamare Rab, aur har cheez ke Rab", "Daana aur guthli ko phaadne wale, Tauraat, Injeel aur Furqan ko naazil farmane wale", "Main Teri panaah maangta hoon har us cheez ke shar se jiski peshaani Tere haath mein hai", "Aye Allah! Tu Awwal hai, Tujhse pehle koi cheez nahi. Tu Aakhir hai, Tere baad koi cheez nahi", "Tu Zaahir hai, Tere upar koi cheez nahi. Tu Baatin hai, Tujhse zyada qareeb koi cheez nahi", "Hamara qarz adaa farma aur hamein faqr se ghani farma"], "footer": "Sahih Muslim 2713"}, {"id": "namaz-ke-baad", "name": "Namaz ke Baad ki Dua", "sub": "Har farz namaz ke baad padhein", "section": "Namaz ke Baad", "imgs": ["./new-namaz-ke-baad.png"], "trans": ["Allah ke siwa koi maabood nahi, wo akela hai, uska koi shareek nahi", "Saari badshahi usi ki, saari tareef usi ke liye, aur wo har cheez par qaadir hai", "Aye Allah! Jo Tu ata farma de, use koi rokne wala nahi", "Aur jo Tu rok le, use koi dene wala nahi", "Aur kisi ki daulat aur taqat Tere saamne kuch kaam nahi aati"], "footer": "Sahih Muslim 593 · Sahih Bukhari 844"}, {"id": "isme-azam", "name": "Isme Azam ki Dua", "sub": "Allahumma inni as'aluka bi-anna lakal hamd · Abu Dawud 1495", "section": "Aam Duain", "imgs": ["./new-isme-azam.png"], "trans": ["Aye Allah! Main Tujh se sawaal karta hoon is haq se ke saari tareef Tere hi liye hai", "Tere siwa koi maabood nahi, Tu hi sab se zyada ata farmane wala hai", "Tu aasmanon aur zameen ko be-misaal paida farmane wala hai", "Aye azmat aur karam wale!", "Aye hamesha zinda rehne wale, aye sab ko qaayam rakhne wale!"], "footer": "Sunan Abu Dawud 1495 · Tirmidhi 3544 · Nasa'i 1300"}, {"id": "isme-azam-khaas", "name": "Isme Azam ki Khaas Dua", "sub": "Ash-hadu annaka antallah · Abu Dawud 1493, Tirmidhi 3475", "section": "Aam Duain", "imgs": ["./new-isme-azam-khaas.png"], "trans": ["Aye Allah! Main Tujh se maangta hoon is gawaahi ke saath ke Tu hi Allah hai", "Tere siwa koi maabood nahi, Tu akela hai, Tu be-niyaz hai", "Jisne na kisi ko janam diya aur na wo kisi se paida hua, aur uska koi humsar nahi"], "footer": "Sunan Abu Dawud 1493 · Tirmidhi 3475"}, {"id": "rehmat-kushayish", "name": "Rehmat aur Kushayish ki Dua", "sub": "Rehmat, ummeed aur kushayish ke liye", "section": "Aam Duain", "imgs": ["./new-rehmat-kushayish.png"], "trans": ["Ae Allah mujhe aisa jod de ke aasman-o-zameen wale hairan ho jayein;", "mere liye rehmat ka darwaza khol de jo kabhi band na ho, ummeed aisi de jo kabhi tootay na,", "aur kushayish aisi de jo der na kare, Ae Rab."], "footer": ""}, {"id": "hifazat", "name": "Hifazat ki Dua (har taraf se)", "sub": "Aage, peeche, daayein, baayein aur upar se · Ibn Majah 3871, Abu Dawud 5074", "section": "Aam Duain", "imgs": ["./new-hifazat.png"], "trans": ["Ae Allah mujhe mere aage se, mere peeche se, mere daayein se, mere baayein se aur mere upar se hifazat de;", "aur main Teri azmat ki panah maangta hoon ki mujhe mere neeche se ghayab na kar diya jaye."], "footer": "Sunan Ibn Majah 3871 / Abu Dawud 5074 - Sahih (al-Albani)"}, {"id": "kamzori-taqat", "name": "Kamzori aur Taqat ki Dua", "sub": "Kamzori ki quwwat maangne ki dua", "section": "Aam Duain", "imgs": ["./kamzori-aur-taqat-ki-dua.jpg"], "trans": [], "footer": ""}, {"id": "dua-of-treasure", "name": "Dua of Treasure", "sub": "Shaddad bin Aws · Ahmad, Tirmidhi, Nasa'i", "section": "Aam Duain", "imgs": ["./card-treasure.png"], "trans": [], "footer": ""}, {"id": "badwi-ki-dua", "name": "Badwi ki Dua", "sub": "Imam Awza'i ka athar · hadith nahi", "section": "Aam Duain", "imgs": ["./card-badwi-ki-dua.png"], "trans": [], "footer": ""}, {"id": "ya-rabbi-lakal-hamd", "name": "Ya Rabbi Lakal Hamd", "sub": "Ibn Majah 3801 · sanad par ikhtilaf", "section": "Aam Duain", "imgs": ["./card-ya-rabbi-lakal-hamd.png"], "trans": [], "footer": ""}, {"id": "muaz-ibne-jabal", "name": "Muaz Ibne Jabal ki Dua", "sub": "Qarz aur pareshani ke liye · Muaz ibne Jabal", "section": "Aam Duain", "imgs": ["./card-muaz-ibne-jabal-ki-dua.png"], "trans": [], "footer": ""}, {"id": "aasani", "name": "Aasani ki Dua", "sub": "Har maamle mein aasani aur kamiyabi ke liye", "section": "Aam Duain", "imgs": ["./new-aasani.png"], "trans": ["Aye Allah! Hamare saare maamle aasaan farma", "Aur hamare har maqsad ko poora farma", "Aur hamari kotahi ko apne fazl se poora farma", "Aur jis baat se hum darte hain, us se nijaat ata farma", "Aye posheeda lutfo-karam farmane wale!"], "footer": "Mashhoor dua · koi saabit riwayat nahi mili"}, {"id": "sayyidul-istighfar", "name": "Sayyidul Istighfar", "sub": "Maafi maangne ki sab se behtareen dua", "section": "Aam Duain", "imgs": ["./new-sayyidul-istighfar.png"], "trans": ["Aye Allah! Tu mera Rab hai, Tere siwa koi maabood nahi. Tu ne mujhe paida farmaya aur main Tera banda hoon", "Main apne ahd-o-waade par qaayam hoon jitni taqat hai. Main Teri panaah maangta hoon apne kiye hue buray amaal ke shar se", "Main Tere saamne Teri ne'mat ka iqraar karta hoon, aur apne gunah ka bhi iqraar karta hoon", "Pas mujhe maaf farma de, kyunki Tere siwa koi gunah maaf nahi farmata"], "footer": "Sahih Bukhari 6306 · Sahih Muslim 2719"}, {"id": "hifazat-bala", "name": "Bala se Hifazat ki Dua", "sub": "Duniya ki har bala aur aakhirat ke azab se", "section": "Aam Duain", "imgs": ["./new-hifazat-bala.png"], "trans": ["Aye Allah! Duniya ki har bala aur aakhirat ke azab se hamari hifazat farma"], "footer": "Alfaz mashhoor hain · koi saabit riwayat nahi mili"}, {"id": "khair-aur-jannat", "name": "Khair aur Jannat ki Dua", "sub": "Har bhalaai ka sawaal, har buraai se panah", "section": "Aam Duain", "imgs": ["./new-khair-aur-jannat.png"], "trans": ["Aye Allah! Main Tujh se har bhalaai maangta hoon, jaldi milne wali aur baad mein aane wali, jo main jaanta hoon aur jo nahi jaanta", "Aur Teri panaah maangta hoon har buraai se, jaldi aane wali aur baad mein aane wali, jo main jaanta hoon aur jo nahi jaanta", "Aye Allah! Main Tujh se woh bhalaai maangta hoon jo Tere bande aur Tere Nabi ne maangi, aur Teri panaah maangta hoon us buraai se jis se Tere bande aur Tere Nabi ne panaah maangi", "Aye Allah! Main Tujh se jannat maangta hoon aur har us qaul-o-amal ko jo jannat ke qareeb kare, aur Teri panaah maangta hoon dozakh se aur us qaul-o-amal se jo dozakh ke qareeb kare", "Aur Tujh se maangta hoon ke mere haq mein jo bhi faisla farma de, use mere liye behtar bana de"], "footer": "Sunan Ibn Majah 3846 · Sahih (Albani)"}, {"id": "aafiyat", "name": "Aafiyat ki Dua", "sub": "Deen, duniya, ghar aur maal ki hifazat", "section": "Aam Duain", "imgs": ["./new-aafiyat.png"], "trans": ["Aye Allah! Main Tujh se duniya aur aakhirat mein maafi aur aafiyat maangta hoon", "Aye Allah! Main Tujh se apne deen, apni duniya, apne ghar walon aur apne maal mein maafi aur aafiyat maangta hoon", "Aye Allah! Meri kamzoriyan chhupa de aur mere dil ka dar amaan mein badal de", "Aye Allah! Meri hifazat farma mere aage se, mere peeche se, mere daayein se, mere baayein se, aur mere upar se", "Aur main Teri panaah maangta hoon is se ke main neeche se dhans jaun"], "footer": "Sunan Abu Dawud 5074 · Sunan Ibn Majah 3871"}];
+        buildList();
+      })();
+    </script>
+  </body>
+</html>
