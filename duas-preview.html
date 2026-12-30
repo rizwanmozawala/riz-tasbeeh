@@ -506,23 +506,24 @@
               foot.textContent = t.footer;
               sheet.appendChild(foot);
             }
-          } else if (d.imgs && d.imgs.length) {
-            var im = document.createElement('img');
-            im.className = 'sheet-img';
-            im.src = d.imgs[0];
-            im.alt = d.name || '';
-            sheet.appendChild(im);
-            if (d.imgs.length > 1) {
+          } else {
+            var imgs = (d.imgs && d.imgs.length) ? d.imgs : (d.img ? [d.img] : []);
+            if (imgs.length) {
+              var im = document.createElement('img');
+              im.className = 'sheet-img';
+              im.src = imgs[0];
+              im.alt = d.name || '';
+              sheet.appendChild(im);
               var note = document.createElement('p');
               note.className = 'sheet-empty';
-              note.textContent = 'Is dua ke ' + d.imgs.length + ' cards hain - preview mein pehla card dikh raha hai.';
+              note.textContent = 'Is dua ka alag text nahi hai - card par tarjuma chhapa hua hai, is liye yahan card hi dikh raha hai.';
               sheet.appendChild(note);
+            } else {
+              var empty = document.createElement('p');
+              empty.className = 'sheet-empty';
+              empty.textContent = 'Is dua ka text abhi nahi hai.';
+              sheet.appendChild(empty);
             }
-          } else {
-            var empty = document.createElement('p');
-            empty.className = 'sheet-empty';
-            empty.textContent = 'Is dua ka text abhi nahi hai.';
-            sheet.appendChild(empty);
           }
 
           var hasText = !!t;
