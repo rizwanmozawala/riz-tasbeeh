@@ -1,0 +1,254 @@
+[
+ {
+  "id": "subah-shaam",
+  "name": "Subah-Shaam ki Hifazat",
+  "sub": "Fajr aur Maghrib ke baad padhne ka amal",
+  "section": "Subah-Shaam ke Azkar",
+  "imgs": [
+   "./new-subah-shaam.png"
+  ],
+  "trans": [
+   "Allah sab se bada hai, Allah sab se bada hai, Allah sab se bada hai",
+   "Allah ke naam se, apni jaan aur apne deen par; Allah ke naam se, apne ghar walon aur apne maal par",
+   "Allah ke naam se, har us cheez par jo mere Rab ne mujhe di; Allah ke naam se jo behtareen naam hai; Allah ke naam se jo zameen aur aasman ka Rab hai",
+   "Us Allah ke naam se jiske naam ke saath koi dard nuqsan nahi deta; Allah ke naam se main ne shuru kiya aur Allah par bharosa kiya; Allah mera Rab hai, main uske saath kisi ko shareek nahi karta",
+   "Aye Allah! Main Tujh se Tere us bhale ka sawaal karta hoon jo Tere siwa koi nahi deta. Teri panah paane wala aziiz hai, Tera shaan buland hai, aur Tere siwa koi maabood nahi",
+   "Mujhe har buraai se, aur shaitan mardood se, apni panah aur apni amaan mein rakh",
+   "Aye Allah! Main har us cheez se Tera sahara maangta hoon jo Tu ne paida ki, aur unse Teri hifazat mein rehta hoon",
+   "Surah Ikhlas: Aye Allah! Tu akela aur be-niyaz hai, na kisi ko janam diya, na kisi se paida hua, aur uska koi humsar nahi"
+  ],
+  "footer": "Ibn as-Sunni, 'Amal al-Yawm wal-Laylah · sanad za'eef"
+ },
+ {
+  "id": "chaaron-naam",
+  "name": "Sone se Pehle ki Dua",
+  "sub": "Hifazat, qarz se nijaat aur ghina",
+  "section": "Evening Azkar",
+  "imgs": [
+   "./new-chaaron-naam.png"
+  ],
+  "trans": [
+   "Aye Allah! Saat aasmanon ke Rab, zameen ke Rab, aur Arsh-e-Azeem ke Rab",
+   "Aye hamare Rab, aur har cheez ke Rab",
+   "Daana aur guthli ko phaadne wale, Tauraat, Injeel aur Furqan ko naazil farmane wale",
+   "Main Teri panaah maangta hoon har us cheez ke shar se jiski peshaani Tere haath mein hai",
+   "Aye Allah! Tu Awwal hai, Tujhse pehle koi cheez nahi. Tu Aakhir hai, Tere baad koi cheez nahi",
+   "Tu Zaahir hai, Tere upar koi cheez nahi. Tu Baatin hai, Tujhse zyada qareeb koi cheez nahi",
+   "Hamara qarz adaa farma aur hamein faqr se ghani farma"
+  ],
+  "footer": "Sahih Muslim 2713"
+ },
+ {
+  "id": "namaz-ke-baad",
+  "name": "Namaz ke Baad ki Dua",
+  "sub": "Har farz namaz ke baad padhein",
+  "section": "Namaz ke Baad",
+  "imgs": [
+   "./new-namaz-ke-baad.png"
+  ],
+  "trans": [
+   "Allah ke siwa koi maabood nahi, wo akela hai, uska koi shareek nahi",
+   "Saari badshahi usi ki, saari tareef usi ke liye, aur wo har cheez par qaadir hai",
+   "Aye Allah! Jo Tu ata farma de, use koi rokne wala nahi",
+   "Aur jo Tu rok le, use koi dene wala nahi",
+   "Aur kisi ki daulat aur taqat Tere saamne kuch kaam nahi aati"
+  ],
+  "footer": "Sahih Muslim 593 · Sahih Bukhari 844"
+ },
+ {
+  "id": "isme-azam",
+  "name": "Isme Azam ki Dua",
+  "sub": "Allahumma inni as'aluka bi-anna lakal hamd · Abu Dawud 1495",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-isme-azam.png"
+  ],
+  "trans": [
+   "Aye Allah! Main Tujh se sawaal karta hoon is haq se ke saari tareef Tere hi liye hai",
+   "Tere siwa koi maabood nahi, Tu hi sab se zyada ata farmane wala hai",
+   "Tu aasmanon aur zameen ko be-misaal paida farmane wala hai",
+   "Aye azmat aur karam wale!",
+   "Aye hamesha zinda rehne wale, aye sab ko qaayam rakhne wale!"
+  ],
+  "footer": "Sunan Abu Dawud 1495 · Tirmidhi 3544 · Nasa'i 1300"
+ },
+ {
+  "id": "isme-azam-khaas",
+  "name": "Isme Azam ki Khaas Dua",
+  "sub": "Ash-hadu annaka antallah · Abu Dawud 1493, Tirmidhi 3475",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-isme-azam-khaas.png"
+  ],
+  "trans": [
+   "Aye Allah! Main Tujh se maangta hoon is gawaahi ke saath ke Tu hi Allah hai",
+   "Tere siwa koi maabood nahi, Tu akela hai, Tu be-niyaz hai",
+   "Jisne na kisi ko janam diya aur na wo kisi se paida hua, aur uska koi humsar nahi"
+  ],
+  "footer": "Sunan Abu Dawud 1493 · Tirmidhi 3475"
+ },
+ {
+  "id": "rehmat-kushayish",
+  "name": "Rehmat aur Kushayish ki Dua",
+  "sub": "Rehmat, ummeed aur kushayish ke liye",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-rehmat-kushayish.png"
+  ],
+  "trans": [
+   "Ae Allah mujhe aisa jod de ke aasman-o-zameen wale hairan ho jayein;",
+   "mere liye rehmat ka darwaza khol de jo kabhi band na ho, ummeed aisi de jo kabhi tootay na,",
+   "aur kushayish aisi de jo der na kare, Ae Rab."
+  ],
+  "footer": ""
+ },
+ {
+  "id": "hifazat",
+  "name": "Hifazat ki Dua (har taraf se)",
+  "sub": "Aage, peeche, daayein, baayein aur upar se · Ibn Majah 3871, Abu Dawud 5074",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-hifazat.png"
+  ],
+  "trans": [
+   "Ae Allah mujhe mere aage se, mere peeche se, mere daayein se, mere baayein se aur mere upar se hifazat de;",
+   "aur main Teri azmat ki panah maangta hoon ki mujhe mere neeche se ghayab na kar diya jaye."
+  ],
+  "footer": "Sunan Ibn Majah 3871 / Abu Dawud 5074 - Sahih (al-Albani)"
+ },
+ {
+  "id": "kamzori-taqat",
+  "name": "Kamzori aur Taqat ki Dua",
+  "sub": "Kamzori ki quwwat maangne ki dua",
+  "section": "Aam Duain",
+  "imgs": [
+   "./kamzori-aur-taqat-ki-dua.jpg"
+  ],
+  "trans": [],
+  "footer": ""
+ },
+ {
+  "id": "dua-of-treasure",
+  "name": "Dua of Treasure",
+  "sub": "Shaddad bin Aws · Ahmad, Tirmidhi, Nasa'i",
+  "section": "Aam Duain",
+  "imgs": [
+   "./card-treasure.png"
+  ],
+  "trans": [],
+  "footer": ""
+ },
+ {
+  "id": "badwi-ki-dua",
+  "name": "Badwi ki Dua",
+  "sub": "Imam Awza'i ka athar · hadith nahi",
+  "section": "Aam Duain",
+  "imgs": [
+   "./card-badwi-ki-dua.png"
+  ],
+  "trans": [],
+  "footer": ""
+ },
+ {
+  "id": "ya-rabbi-lakal-hamd",
+  "name": "Ya Rabbi Lakal Hamd",
+  "sub": "Ibn Majah 3801 · sanad par ikhtilaf",
+  "section": "Aam Duain",
+  "imgs": [
+   "./card-ya-rabbi-lakal-hamd.png"
+  ],
+  "trans": [],
+  "footer": ""
+ },
+ {
+  "id": "muaz-ibne-jabal",
+  "name": "Muaz Ibne Jabal ki Dua",
+  "sub": "Qarz aur pareshani ke liye · Muaz ibne Jabal",
+  "section": "Aam Duain",
+  "imgs": [
+   "./card-muaz-ibne-jabal-ki-dua.png"
+  ],
+  "trans": [],
+  "footer": ""
+ },
+ {
+  "id": "aasani",
+  "name": "Aasani ki Dua",
+  "sub": "Har maamle mein aasani aur kamiyabi ke liye",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-aasani.png"
+  ],
+  "trans": [
+   "Aye Allah! Hamare saare maamle aasaan farma",
+   "Aur hamare har maqsad ko poora farma",
+   "Aur hamari kotahi ko apne fazl se poora farma",
+   "Aur jis baat se hum darte hain, us se nijaat ata farma",
+   "Aye posheeda lutfo-karam farmane wale!"
+  ],
+  "footer": "Mashhoor dua · koi saabit riwayat nahi mili"
+ },
+ {
+  "id": "sayyidul-istighfar",
+  "name": "Sayyidul Istighfar",
+  "sub": "Maafi maangne ki sab se behtareen dua",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-sayyidul-istighfar.png"
+  ],
+  "trans": [
+   "Aye Allah! Tu mera Rab hai, Tere siwa koi maabood nahi. Tu ne mujhe paida farmaya aur main Tera banda hoon",
+   "Main apne ahd-o-waade par qaayam hoon jitni taqat hai. Main Teri panaah maangta hoon apne kiye hue buray amaal ke shar se",
+   "Main Tere saamne Teri ne'mat ka iqraar karta hoon, aur apne gunah ka bhi iqraar karta hoon",
+   "Pas mujhe maaf farma de, kyunki Tere siwa koi gunah maaf nahi farmata"
+  ],
+  "footer": "Sahih Bukhari 6306 · Sahih Muslim 2719"
+ },
+ {
+  "id": "hifazat-bala",
+  "name": "Bala se Hifazat ki Dua",
+  "sub": "Duniya ki har bala aur aakhirat ke azab se",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-hifazat-bala.png"
+  ],
+  "trans": [
+   "Aye Allah! Duniya ki har bala aur aakhirat ke azab se hamari hifazat farma"
+  ],
+  "footer": "Alfaz mashhoor hain · koi saabit riwayat nahi mili"
+ },
+ {
+  "id": "khair-aur-jannat",
+  "name": "Khair aur Jannat ki Dua",
+  "sub": "Har bhalaai ka sawaal, har buraai se panah",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-khair-aur-jannat.png"
+  ],
+  "trans": [
+   "Aye Allah! Main Tujh se har bhalaai maangta hoon, jaldi milne wali aur baad mein aane wali, jo main jaanta hoon aur jo nahi jaanta",
+   "Aur Teri panaah maangta hoon har buraai se, jaldi aane wali aur baad mein aane wali, jo main jaanta hoon aur jo nahi jaanta",
+   "Aye Allah! Main Tujh se woh bhalaai maangta hoon jo Tere bande aur Tere Nabi ne maangi, aur Teri panaah maangta hoon us buraai se jis se Tere bande aur Tere Nabi ne panaah maangi",
+   "Aye Allah! Main Tujh se jannat maangta hoon aur har us qaul-o-amal ko jo jannat ke qareeb kare, aur Teri panaah maangta hoon dozakh se aur us qaul-o-amal se jo dozakh ke qareeb kare",
+   "Aur Tujh se maangta hoon ke mere haq mein jo bhi faisla farma de, use mere liye behtar bana de"
+  ],
+  "footer": "Sunan Ibn Majah 3846 · Sahih (Albani)"
+ },
+ {
+  "id": "aafiyat",
+  "name": "Aafiyat ki Dua",
+  "sub": "Deen, duniya, ghar aur maal ki hifazat",
+  "section": "Aam Duain",
+  "imgs": [
+   "./new-aafiyat.png"
+  ],
+  "trans": [
+   "Aye Allah! Main Tujh se duniya aur aakhirat mein maafi aur aafiyat maangta hoon",
+   "Aye Allah! Main Tujh se apne deen, apni duniya, apne ghar walon aur apne maal mein maafi aur aafiyat maangta hoon",
+   "Aye Allah! Meri kamzoriyan chhupa de aur mere dil ka dar amaan mein badal de",
+   "Aye Allah! Meri hifazat farma mere aage se, mere peeche se, mere daayein se, mere baayein se, aur mere upar se",
+   "Aur main Teri panaah maangta hoon is se ke main neeche se dhans jaun"
+  ],
+  "footer": "Sunan Abu Dawud 5074 · Sunan Ibn Majah 3871"
+ }
+]
